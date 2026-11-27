@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-27",
+  "topic": "Google Maps message button for Business Profiles",
+  "why_now": "Google Maps now shows a message button next to Call on Business Profiles that have chat turned on, on Android and iPhone (reported this month).",
+  "sources": [
+    {"title": "Google Expands Business Messaging To Google Maps On Android and iOS", "url": "https://www.seroundtable.com/google-maps-messaging-android-ios-42472.html", "date": "2026-11"},
+    {"title": "How to read & reply to messages from your Business Profile", "url": "https://support.google.com/business/answer/9114771", "date": "2026-11-27"}
+  ],
+  "slides": [
+    {"kind": "cover", "kicker": "Google Maps", "title": "Customers can now message you from Maps.", "body": "Only if you turn it on."},
+    {"kind": "point", "n": "01", "title": "There's a message button next to Call.", "body": "Google Maps shows it on Business Profiles that have chat turned on. Plenty of people would rather type than call."},
+    {"kind": "point", "n": "02", "title": "Turn on chat in your Business Profile.", "body": "Open your profile in Google Maps or Search, find Messages, and switch chat on in its settings."},
+    {"kind": "point", "n": "03", "title": "Answer within 24 hours.", "body": "Google's help page says chat can be switched off for businesses that don't reply within 24 hours."},
+    {"kind": "point", "n": "04", "title": "Pick who answers before you switch it on.", "body": "If nobody checks it, leave it off. An unanswered message costs more than a missing button."},
+    {"kind": "end", "title": "Not sure your profile is set up right?", "body": "Send me a message. I'll take a look."}
+  ],
+  "caption": "Google Maps now puts a message button right next to Call, but only for businesses that turned chat on.\n\nIf your customers are the type who'd rather type than call, it's worth five minutes today. Just decide first who answers, because Google expects a reply within a day.\n\nSource: Search Engine Roundtable\nSource: Google Business Profile Help",
+  "hashtags": ["#smallbusiness", "#googlebusinessprofile", "#googlemaps", "#localbusiness"]
+}
