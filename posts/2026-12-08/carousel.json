@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-08",
+  "topic": "Setting holiday (special) hours on a Google Business Profile",
+  "why_now": "The holidays are two weeks out, and Google's December 2026 small business bulletin (covered 2026-12-07) points owners to holiday hour updates on their Business Profile.",
+  "sources": [
+    {"title": "How to set Special hours - Google Business Profile Help", "url": "https://support.google.com/business/answer/6303076", "date": "2026-12-08"},
+    {"title": "Google hands local businesses the off switch for their booking partners", "url": "https://ppc.land/google-hands-local-businesses-the-off-switch-for-their-booking-partners/", "date": "2026-12-07"}
+  ],
+  "slides": [
+    {"kind": "cover", "kicker": "Google Business Profile", "title": "Set your holiday hours on Google now.", "body": "Before a customer drives to a locked door."},
+    {"kind": "point", "n": "01", "title": "Special hours don't touch your regular hours.", "body": "They show on Google only for the days you pick. Your normal week stays exactly as it is."},
+    {"kind": "point", "n": "02", "title": "Open Edit profile, then Hours.", "body": "Next to Special hours, select the pencil. Pick one of the suggested holidays, or add your own date."},
+    {"kind": "point", "n": "03", "title": "Mark each day open or closed.", "body": "Closed all day? Check Closed. Shorter day? Enter the open and close times. Then select Save."},
+    {"kind": "point", "n": "04", "title": "Confirm the days you're open as usual.", "body": "Do it even when the hours match your normal ones. It shows customers the hours are right for that day."},
+    {"kind": "point", "n": "05", "title": "Closing for a week or longer?", "body": "Special hours cover up to six days in a row. For seven or more, mark the business temporarily closed instead."},
+    {"kind": "end", "title": "Want a second pair of eyes on it?", "body": "Send me a message. I'll take a look."}
+  ],
+  "caption": "The holidays are close, and people check Google before they drive anywhere.\n\nIf you're closing early, closing for a few days, or staying open when others don't, put it on your Google profile this week. Special hours only apply to the days you pick, so your regular hours stay as they are.\n\nIt doesn't take long, and it's a lot better than someone finding out at your door.",
+  "hashtags": ["#smallbusiness", "#googlebusinessprofile", "#localbusiness", "#holidayhours"]
+}
