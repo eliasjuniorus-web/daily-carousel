@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-07",
+  "topic": "Switching off booking providers on a Google Business Profile",
+  "why_now": "Google's December Small Business Bulletin (reported 2026-12-07) says owners can now manage and opt out of specific reservation and booking providers from their Business Profile.",
+  "sources": [
+    {"title": "Google hands local businesses the off switch for their booking partners", "url": "https://ppc.land/google-hands-local-businesses-the-off-switch-for-their-booking-partners/", "date": "2026-12-07"},
+    {"title": "Set up bookings through a provider - Google Business Profile Help", "url": "https://support.google.com/business/answer/7475773", "date": "2026-12-07"}
+  ],
+  "slides": [
+    {"kind": "cover", "kicker": "Google Business Profile", "title": "Who takes bookings on your Google profile?", "body": "You can now switch a booking provider off yourself."},
+    {"kind": "point", "n": "01", "title": "Look at your profile like a customer.", "body": "Search your business name on Google. If there's a booking button, tap it and see where it sends people."},
+    {"kind": "point", "n": "02", "title": "Open Bookings in your Business Profile.", "body": "That's where your booking providers are listed. Each one has a switch next to it."},
+    {"kind": "point", "n": "03", "title": "Switch off the ones you don't use.", "body": "Turn off the switch, then select Confirm. Google says existing bookings and reminders stay active, but new bookings through that provider stop."},
+    {"kind": "point", "n": "04", "title": "Add your own booking link.", "body": "Google's help page says you can add your own link too, so people land where you actually take appointments."},
+    {"kind": "end", "title": "Not sure what your profile shows?", "body": "Send me a message. I'll take a look."}
+  ],
+  "caption": "If you run a restaurant or take appointments, look at the booking button on your Google profile today.\n\nGoogle's small business newsletter this month says owners can now opt out of specific reservation and booking providers themselves, right from the Business Profile.\n\nSo check where that button sends people. If it's a service you don't use anymore, switch it off and add your own link.\n\nSource: PPC Land\nSource: Google Business Profile Help",
+  "hashtags": ["#smallbusiness", "#googlebusinessprofile", "#localbusiness", "#restaurantowner"]
+}
