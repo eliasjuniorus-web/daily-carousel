@@ -58,12 +58,14 @@ Write `posts/<YYYY-MM-DD>/carousel.json` (date in America/Chicago) in this exact
   you explain it in the same slide.
 - The `end` slide invites a conversation, for example "Not sure where your site stands?" /
   "Send me a message. I'll take a look." Never promise a free audit, a price or a result.
-- Caption: 3 to 6 short lines in Elias's voice (first person, calm, direct), then a blank line,
-  then "Source: <site name>" for each source used. Max 1,500 characters. No emoji walls.
-  At most one emoji, or none.
+- Caption: 3 to 6 short lines in Elias's voice (first person, calm, direct), and that is all.
+  Max 1,500 characters. No emoji walls. At most one emoji, or none.
+- Never show sources in the post: no "Source:" lines, no site or newsletter names, no
+  "according to", "Google's help page says" or "reported by" in the caption or on any slide.
+  Just state the fact plainly. Sources go ONLY in carousel.json "sources" (for checking).
 - Hashtags: 3 to 5, relevant, no banned or spammy tags.
 - Numbers: only use a number (percent, count, date of a change) if it is stated in one of your
-  sources, and name that source in the caption. Otherwise write it without the number.
+  sources (listed in carousel.json, not in the post). Otherwise write it without the number.
 
 Voice: short, sharp, natural. Sounds like a real person, not an ad. No corporate jargon, no
 forced enthusiasm, no "game-changer", "unlock", "leverage", "supercharge", "in today's

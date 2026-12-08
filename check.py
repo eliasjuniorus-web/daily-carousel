@@ -28,10 +28,18 @@ tags = d.get("hashtags", [])
 if not 3 <= len(tags) <= 5: bad.append(f"{len(tags)} hashtags (need 3-5)")
 if any(not re.fullmatch(r"#[A-Za-z0-9_]{2,40}", t) for t in tags): bad.append("malformed hashtag")
 if re.search(r"#\w", cap): bad.append("hashtags belong in the hashtags list, not the caption")
-
 srcs = d.get("sources", [])
 if not srcs: bad.append("no sources")
 if any(not str(s.get("url", "")).startswith("https://") for s in srcs): bad.append("source without an https link")
+
+# sources are for checking only and must never show in the post
+post_text = " ".join([cap] + [s.get("title", "") + " " + s.get("body", "") + " " + s.get("kicker", "") for s in slides])
+if re.search(r"(?im)^\s*sources?\s*:|\bsource:|according to|help page|\bnewsletter\b|reported by|\bper (google|meta|instagram)\b", post_text):
+    bad.append("mentions a source in the caption or slides (sources go only in carousel.json)")
+for s in srcs:
+    host = re.sub(r"^https://(www\.)?", "", str(s.get("url", ""))).split("/")[0].split(".")[0]
+    if len(host) > 3 and host not in ("google", "support", "business", "blog") and host.lower() in post_text.lower():
+        bad.append(f'names the source site "{host}" in the post')
 text = " ".join([cap] + [s.get("title", "") + " " + s.get("body", "") + " " + s.get("kicker", "") for s in slides]).lower()
 
 BANNED = ["craftsmanship", "game-changer", "game changer", "unlock", "leverage", "supercharge", "fast-paced",
