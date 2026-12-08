@@ -3,7 +3,7 @@
 # Needs environment variables (never write them to a file):
 #   IG_USER_ID       the Instagram professional account id
 #   IG_ACCESS_TOKEN  a long-lived token with instagram_business_content_publish
-# Optional: IG_GRAPH_HOST (default graph.instagram.com; use graph.facebook.com for a Facebook-login token)
+# Optional: IG_GRAPH_HOST (default graph.facebook.com/v21.0, which the Unified-login system-user token needs)
 import json, os, pathlib, sys, time, urllib.error, urllib.parse, urllib.request
 
 args = sys.argv[1:]
@@ -36,7 +36,7 @@ if dry:
 
 uid, tok = os.environ.get("IG_USER_ID"), os.environ.get("IG_ACCESS_TOKEN")
 if not uid or not tok: stop("IG_USER_ID or IG_ACCESS_TOKEN is not set")
-host = os.environ.get("IG_GRAPH_HOST", "graph.instagram.com")
+host = os.environ.get("IG_GRAPH_HOST", "graph.facebook.com/v21.0")
 
 def call(method, path, **params):
     params["access_token"] = tok
