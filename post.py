@@ -35,6 +35,15 @@ if dry:
     print(json.dumps({"would_post": urls, "caption": caption}, indent=1)); sys.exit(0)
 
 uid, tok = os.environ.get("IG_USER_ID"), os.environ.get("IG_ACCESS_TOKEN")
+if (not uid or not tok) and sys.platform == "win32":
+    # on Windows, fall back to the values saved in the user environment (registry), so a
+    # process started before they were saved still finds them
+    import winreg
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as k:
+        def reg(n):
+            try: return winreg.QueryValueEx(k, n)[0]
+            except OSError: return None
+        uid, tok = uid or reg("IG_USER_ID"), tok or reg("IG_ACCESS_TOKEN")
 if not uid or not tok: stop("IG_USER_ID or IG_ACCESS_TOKEN is not set")
 host = os.environ.get("IG_GRAPH_HOST", "graph.facebook.com/v21.0")
 
