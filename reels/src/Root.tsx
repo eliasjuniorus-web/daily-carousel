@@ -1,11 +1,17 @@
 import React from "react";
 import { Composition } from "remotion";
 import { Reel, REEL_DURATION } from "./Reel";
-import { Reel2, REEL2_DURATION } from "./Reel2";
+import { Reel2, REEL2_DURATION, timeline } from "./Reel2";
+
+const V = { fps: 30, width: 1080, height: 1920 } as const;
 
 export const Root: React.FC = () => (
   <>
-    <Composition id="PhoneChecks" component={Reel} durationInFrames={REEL_DURATION} fps={30} width={1080} height={1920} />
-    <Composition id="PhoneChecksV2" component={Reel2} durationInFrames={REEL2_DURATION} fps={30} width={1080} height={1920} />
+    <Composition id="PhoneChecks" component={Reel} durationInFrames={REEL_DURATION} {...V} />
+    <Composition id="PhoneChecksV2" component={Reel2} durationInFrames={REEL2_DURATION} {...V} />
+    <Composition id="PhoneChecksVoiceHolden" component={Reel2} durationInFrames={timeline("holden").total}
+      defaultProps={{ voice: "holden" as const }} {...V} />
+    <Composition id="PhoneChecksVoiceReid" component={Reel2} durationInFrames={timeline("reid").total}
+      defaultProps={{ voice: "reid" as const }} {...V} />
   </>
 );

@@ -5,6 +5,10 @@ Nothing in this folder is used by the daily carousel run.
 
 - `PhoneChecksV2` (`src/Reel2.tsx`): five things to check on your website from your phone, with an
   animated phone, motion blur and sound effects. The finished file is `out/phone-checks-v2.mp4`.
+- `PhoneChecksVoiceHolden` and `PhoneChecksVoiceReid`: the same reel with a voiceover and music. Each
+  voice line plays on its own scene, and the scenes stretch to fit it (`timeline()` in `src/Reel2.tsx`).
+  The music is turned down while the voice talks. Finished files: `out/voice-holden.mp4` and
+  `out/voice-reid.mp4`. These are AI voices, so turn on Instagram's AI label when posting one.
 - `PhoneChecks` (`src/Reel.tsx`): the first, simpler version.
 
 ## Make a video
@@ -18,11 +22,26 @@ npm run render    # writes out/phone-checks-v2.mp4
 In a cloud session, render with the browser that is already installed:
 `npx remotion render src/index.ts PhoneChecksV2 out/phone-checks-v2.mp4 --browser-executable=/opt/pw-browsers/chromium_headless_shell`
 
+The voice versions are then brought to Instagram's loudness (-14 LUFS, peak -1.5 dB) without touching
+the picture: `./master.sh out/voice-holden-raw.mp4 out/voice-holden.mp4`.
+
+### Changing the voice or the words
+
+1. Generate the new read as one file, with a short pause between sentences.
+2. Cut it into one file per sentence: `python3 cut_vo.py new.wav public/vo/<name> 12`. It prints each
+   line's length in frames.
+3. Add those lengths to `src/vo.ts`, with when "Your website", "looks fine" and "on a laptop." start
+   inside line 01, then add a composition for the new voice in `src/Root.tsx`.
+
 ## Assets
 
 - `public/Geist-*.woff2`: the Geist font, under the SIL Open Font License (`public/Geist-LICENSE.txt`).
 - `public/icon.svg`: the De Castro & Co. mark, copied from `assets/icon.svg`.
 - `public/sfx/*.wav`: sound effects synthesized with ffmpeg for this project (no third-party audio).
+- `public/vo/<voice>/*.wav`: the voiceover, generated with Higgsfield (Seed Audio 1.5, preset voices
+  "Holden" and "Reid") and cut at the pauses into one file per line.
+- `public/music/bed.wav`: an instrumental generated with Higgsfield (ElevenLabs Music v2.5), with four
+  bars looped on the beat so it runs 33 seconds.
 - The website shown on the phone is a made-up placeholder ("Your Business"), not a client.
 
 ## Licence

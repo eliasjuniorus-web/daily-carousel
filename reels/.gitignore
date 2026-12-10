@@ -1,3 +1,5 @@
 node_modules/
 out/*
 !out/phone-checks-v2.mp4
+!out/voice-holden.mp4
+!out/voice-reid.mp4

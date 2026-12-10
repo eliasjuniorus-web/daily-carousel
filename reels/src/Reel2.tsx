@@ -8,6 +8,7 @@ import {
 import { TransitionSeries, springTiming, linearTiming } from "@remotion/transitions";
 import { slide } from "@remotion/transitions/slide";
 import { wipe } from "@remotion/transitions/wipe";
+import { VOICES, VoiceName } from "./vo";
 
 const fontHandle = delayRender("Loading Geist");
 Promise.all(
@@ -23,10 +24,57 @@ const C = {
 const PAD = 96;
 
 // ---------- timing ----------
-const HOOK = 105, POINT = 108, END = 140, T = 14;
-const pointStart = (i: number) => HOOK - T + i * (POINT - T);
-const END_START = pointStart(4) + POINT - T;
-export const REEL2_DURATION = END_START + END;
+// Every scene length and cue comes from one timeline. With no voice it is the original cut.
+// With a voice, scenes stretch so each line is heard on its own scene and the words hit on it.
+const T = 14, CHIP = 30;
+type Timeline = {
+  hook: number; v: number[]; end: number; // v = frames each point is on screen before the next transition
+  slams: number[]; wipe: number; now: number; // hook cues
+  title: number; line1: number; line2: number; url: number; // end-card cues
+  vo: [number, number][]; // [frame, line index] for each voice line
+  pointStart: (i: number) => number; endStart: number; total: number;
+};
+const finish = (t: Omit<Timeline, "pointStart" | "endStart" | "total">): Timeline => {
+  const pointStart = (i: number) => t.hook - T + t.v.slice(0, i).reduce((a, b) => a + b, 0);
+  const endStart = pointStart(t.v.length);
+  return { ...t, pointStart, endStart, total: endStart + t.end };
+};
+const ORIGINAL = finish({
+  hook: 105, v: [94, 94, 94, 94, 94], end: 140, slams: [2, 16, 30], wipe: 48, now: 58,
+  title: 14, line1: 34, line2: 34, url: 46, vo: [],
+});
+const POINT_LINES = [[2, 3], [4], [5], [6, 7], [8]];
+const MIN_V = [86, 80, 94, 90, 86]; // frames each phone demo needs to play out
+
+export const timeline = (voice?: VoiceName): Timeline => {
+  if (!voice) return ORIGINAL;
+  const { lines: d, slams } = VOICES[voice];
+  const vo: [number, number][] = [];
+  const s1 = 2, wipe = s1 + d[0] - 8, now = wipe + 10, s2 = wipe + 12;
+  vo.push([s1, 0], [s2, 1]);
+  const hookV = s2 + d[1] + 4;
+  const v: number[] = [];
+  let at = hookV;
+  POINT_LINES.forEach((ids, i) => {
+    let last = 0;
+    ids.forEach((id, k) => {
+      const off = k === 0 ? 8 : Math.max(CHIP + 4, last + 4);
+      vo.push([at + off, id]);
+      last = off + d[id];
+    });
+    v.push(Math.max(MIN_V[i], last + 6));
+    at += v[i];
+  });
+  const s10 = 12, s11 = s10 + d[9] + 4, s12 = s11 + d[10] + 3, url = s12 + d[11] + 2;
+  vo.push([at + s10, 9], [at + s11, 10], [at + s12, 11]);
+  return finish({
+    hook: hookV + T, v, end: url + 54, slams: slams.map((o) => s1 + o - 1), wipe, now,
+    title: s10, line1: s11 - 2, line2: s12 - 2, url, vo,
+  });
+};
+export const REEL2_DURATION = ORIGINAL.total;
+const TL = React.createContext<Timeline>(ORIGINAL);
+const useTL = () => React.useContext(TL);
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = (f: number, a: number, b: number, from = 0, to = 1, e = Easing.inOut(Easing.cubic)) =>
@@ -212,27 +260,28 @@ const Phone: React.FC<{ children: React.ReactNode; x: number; y: number; s: numb
 const Hook: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const tl = useTL();
   const shake = (at: number) => { const d = frame - at; return d >= 0 && d < 8 ? Math.sin(d * 2.7) * (8 - d) * 1.6 : 0; };
-  const sx = shake(2) + shake(16) + shake(30);
-  const wipeY = ease(frame, 48, 62, 1920, -1920, Easing.inOut(Easing.quad));
-  const light = frame >= 55;
-  const rise = spring({ frame: frame - 58, fps, config: { damping: 15, stiffness: 90 } });
+  const sx = tl.slams.reduce((a, at) => a + shake(at), 0);
+  const wipeY = ease(frame, tl.wipe, tl.wipe + 14, 1920, -1920, Easing.inOut(Easing.quad));
+  const light = frame >= tl.wipe + 7;
+  const rise = spring({ frame: frame - tl.now, fps, config: { damping: 15, stiffness: 90 } });
   const sway = Math.sin(frame / 18) * 2;
   return (
     <AbsoluteFill>
       {!light ? (
         <Stage dark>
           <div style={{ position: "absolute", left: PAD, right: PAD, top: 640, transform: `translateX(${sx}px)` }}>
-            <Words slam text="Your website" start={2} stagger={0} style={{ font: "600 150px/1.0 Geist", letterSpacing: "-0.05em", color: C.ground }} />
-            <Words slam text="looks fine" start={16} stagger={0} style={{ font: "600 150px/1.0 Geist", letterSpacing: "-0.05em", color: C.ground }} />
-            <Words slam text="on a laptop." start={30} stagger={0} style={{ font: "600 150px/1.0 Geist", letterSpacing: "-0.05em", color: C.brass }} />
+            <Words slam text="Your website" start={tl.slams[0]} stagger={0} style={{ font: "600 150px/1.0 Geist", letterSpacing: "-0.05em", color: C.ground }} />
+            <Words slam text="looks fine" start={tl.slams[1]} stagger={0} style={{ font: "600 150px/1.0 Geist", letterSpacing: "-0.05em", color: C.ground }} />
+            <Words slam text="on a laptop." start={tl.slams[2]} stagger={0} style={{ font: "600 150px/1.0 Geist", letterSpacing: "-0.05em", color: C.brass }} />
           </div>
         </Stage>
       ) : (
         <Stage>
           <div style={{ position: "absolute", left: PAD, right: PAD, top: 210, color: C.ink }}>
-            <Words text="Now open it" start={58} hl={[]} style={{ font: "600 118px/1.0 Geist", letterSpacing: "-0.05em" }} />
-            <Words text="on your phone." start={64} hl={[2]} style={{ font: "600 118px/1.0 Geist", letterSpacing: "-0.05em" }} />
+            <Words text="Now open it" start={tl.now} hl={[]} style={{ font: "600 118px/1.0 Geist", letterSpacing: "-0.05em" }} />
+            <Words text="on your phone." start={tl.now + 6} hl={[2]} style={{ font: "600 118px/1.0 Geist", letterSpacing: "-0.05em" }} />
           </div>
           <Phone x={290} y={560 + (1 - rise) * 1300} s={0.95} ry={-14 + sway} rx={8 + (1 - rise) * 40} rz={(1 - rise) * -8}>
             <MiniSite />
@@ -255,7 +304,7 @@ const POINTS: P[] = [
 
 const Progress: React.FC<{ index: number }> = ({ index }) => {
   const frame = useCurrentFrame();
-  const fill = interpolate(frame, [0, POINT - T], [0, 1], clamp);
+  const fill = interpolate(frame, [0, useTL().v[index]], [0, 1], clamp);
   return (
     <div style={{ position: "absolute", left: PAD, right: PAD, top: 150, display: "flex", gap: 10 }}>
       {POINTS.map((_, i) => (
@@ -444,9 +493,13 @@ const End: React.FC = () => {
   const { fps } = useVideoConfig();
   const m = spring({ frame: frame - 6, fps, config: { damping: 11, stiffness: 160 } });
   const shake = (() => { const d = frame - 6; return d >= 0 && d < 10 ? Math.sin(d * 2.5) * (10 - d) * 1.4 : 0; })();
-  const under = ease(frame, 52, 70);
-  const draw = ease(frame, 40, 70);
-  const sq = ease(frame, 66, 74);
+  const { title, line1, line2, url } = useTL();
+  const under = ease(frame, url + 6, url + 24);
+  const draw = ease(frame, url - 6, url + 24);
+  const sq = ease(frame, url + 20, url + 28);
+  const rise = (a: number): React.CSSProperties => ({
+    display: "block", opacity: ease(frame, a, a + 10), transform: `translateY(${(1 - ease(frame, a, a + 14)) * 24}px)`,
+  });
   return (
     <Stage dark>
       <div style={{ transform: `translate(${shake}px, ${shake * 0.4}px)`, position: "absolute", inset: 0 }}>
@@ -455,12 +508,13 @@ const End: React.FC = () => {
           <Img src={staticFile("icon.svg")} style={{ width: "100%", height: "100%" }} />
         </div>
         <div style={{ position: "absolute", left: PAD, right: PAD, top: 660, color: C.ground }}>
-          <Words text="Not sure where your site stands?" start={14} hl={[4]} style={{ font: "600 120px/1.0 Geist", letterSpacing: "-0.05em" }} />
-          <div style={{ marginTop: 56, font: "400 56px/1.35 Geist", color: "#C9C2B6", opacity: ease(frame, 34, 44), transform: `translateY(${(1 - ease(frame, 34, 48)) * 24}px)` }}>
-            Send me a message.<br />I'll take a look.
+          <Words text="Not sure where your site stands?" start={title} hl={[4]} style={{ font: "600 120px/1.0 Geist", letterSpacing: "-0.05em" }} />
+          <div style={{ marginTop: 56, font: "400 56px/1.35 Geist", color: "#C9C2B6" }}>
+            <span style={rise(line1)}>Send me a message.</span>
+            <span style={rise(line2)}>I'll take a look.</span>
           </div>
           <div style={{ marginTop: 70, display: "inline-block", position: "relative", font: "600 54px/1 Geist", letterSpacing: "0.01em", color: C.brass,
-            opacity: ease(frame, 46, 54) }}>
+            opacity: ease(frame, url, url + 8) }}>
             stonesbyelias.com
             <div style={{ position: "absolute", left: 0, right: 0, bottom: -16, height: 4, background: C.brass, transform: `scaleX(${under})`, transformOrigin: "left" }} />
           </div>
@@ -477,21 +531,26 @@ const End: React.FC = () => {
 
 // ---------- sound ----------
 type Hit = [number, string, number];
-const HITS: Hit[] = [
-  [2, "tick", 0.55], [16, "tick", 0.55], [30, "tick", 0.6], [30, "boom", 0.55], [46, "whoosh", 0.6], [80, "pop", 0.45],
-  ...[0, 1, 2, 3, 4].map((i): Hit => [pointStart(i) - 2, "whoosh", 0.5]),
-  [pointStart(0) + 40, "tap", 0.8], [pointStart(0) + 48, "pop", 0.45],
-  [pointStart(1) + 26, "whoosh", 0.25], [pointStart(1) + 62, "pop", 0.45],
-  [pointStart(2) + 8, "whoosh", 0.3], [pointStart(2) + 44, "pop", 0.45], [pointStart(2) + 76, "tap", 0.8],
-  ...Array.from({ length: 22 }, (_, k): Hit => [pointStart(3) + 14 + k * 2, "key", 0.3]),
-  [pointStart(3) + 60, "tap", 0.8], [pointStart(3) + 68, "ding", 0.5],
-  [pointStart(4) + 24, "tick", 0.4], [pointStart(4) + 40, "whoosh", 0.4], [pointStart(4) + 64, "pop", 0.5], [pointStart(4) + 68, "pop", 0.4],
-  [END_START - 28, "riser", 0.45], [END_START + 6, "boom", 0.8], [END_START + 52, "pop", 0.4],
-];
+const hits = (tl: Timeline): Hit[] => {
+  const ps = tl.pointStart, E = tl.endStart, voiced = tl.vo.length > 0;
+  const list: Hit[] = [
+    [tl.slams[0], "tick", 0.55], [tl.slams[1], "tick", 0.55], [tl.slams[2], "tick", 0.6], [tl.slams[2], "boom", 0.55],
+    [tl.wipe - 2, "whoosh", 0.6], [tl.now + 22, "pop", 0.45],
+    ...[0, 1, 2, 3, 4].map((i): Hit => [ps(i) - 2, "whoosh", 0.5]),
+    [ps(0) + 40, "tap", 0.8], [ps(0) + 48, "pop", 0.45],
+    [ps(1) + 26, "whoosh", 0.25], [ps(1) + 62, "pop", 0.45],
+    [ps(2) + 8, "whoosh", 0.3], [ps(2) + 44, "pop", 0.45], [ps(2) + 76, "tap", 0.8],
+    ...Array.from({ length: 22 }, (_, k): Hit => [ps(3) + 14 + k * 2, "key", voiced ? 0.2 : 0.3]),
+    [ps(3) + 60, "tap", 0.8], [ps(3) + 68, "ding", 0.5],
+    [ps(4) + 24, "tick", 0.4], [ps(4) + 40, "whoosh", 0.4], [ps(4) + 64, "pop", 0.5], [ps(4) + 68, "pop", 0.4],
+    [E - 28, "riser", 0.45], [E + 6, "boom", 0.8], [E + tl.url + 6, "pop", 0.4],
+  ];
+  return voiced ? list.map(([at, n, vol]): Hit => [at, n, vol * 0.8]) : list; // a little lower under a voice
+};
 
 const Sfx: React.FC = () => (
   <>
-    {HITS.map(([at, name, vol], k) => (
+    {hits(useTL()).map(([at, name, vol], k) => (
       <Sequence key={k} from={at} durationInFrames={45} layout="none">
         <Audio src={staticFile(`sfx/${name}.wav`)} volume={vol} />
       </Sequence>
@@ -499,21 +558,45 @@ const Sfx: React.FC = () => (
   </>
 );
 
-export const Reel2: React.FC = () => {
+// Voice lines on their scenes, and the music bed turned down while the voice talks.
+const Voice: React.FC<{ voice: VoiceName }> = ({ voice }) => {
+  const tl = useTL();
+  const d = VOICES[voice].lines;
+  const duck = (f: number) =>
+    Math.max(0, ...tl.vo.map(([at, id]) => interpolate(f, [at - 5, at, at + d[id], at + d[id] + 10], [0, 1, 1, 0], clamp)));
+  const music = (f: number) =>
+    interpolate(duck(f), [0, 1], [0.3, 0.11]) * interpolate(f, [0, 3, tl.total - 45, tl.total - 1], [0, 1, 1, 0], clamp);
+  return (
+    <>
+      <Audio src={staticFile("music/bed.wav")} volume={music} />
+      {tl.vo.map(([at, id]) => (
+        <Sequence key={id} from={at} durationInFrames={d[id] + 2} layout="none">
+          <Audio src={staticFile(`vo/${voice}/${String(id + 1).padStart(2, "0")}.wav`)} />
+        </Sequence>
+      ))}
+    </>
+  );
+};
+
+export const Reel2: React.FC<{ voice?: VoiceName }> = ({ voice }) => {
+  const tl = React.useMemo(() => timeline(voice), [voice]);
   const whip = springTiming({ config: { damping: 200 }, durationInFrames: T });
   const blur = { shutterAngle: 180, samples: 8 };
   return (
+    <TL.Provider value={tl}>
     <AbsoluteFill>
       <TransitionSeries>
-        <TransitionSeries.Sequence name="Hook" durationInFrames={HOOK}><Hook /></TransitionSeries.Sequence>
+        <TransitionSeries.Sequence name="Hook" durationInFrames={tl.hook}><Hook /></TransitionSeries.Sequence>
         {POINTS.flatMap((_, i) => [
           <TransitionSeries.Transition key={`t${i}`} presentation={slide({ direction: "from-right" })} timing={whip} motionBlur={blur} />,
-          <TransitionSeries.Sequence key={`p${i}`} name={`Point ${i + 1}`} durationInFrames={POINT}><Point i={i} /></TransitionSeries.Sequence>,
+          <TransitionSeries.Sequence key={`p${i}`} name={`Point ${i + 1}`} durationInFrames={tl.v[i] + T}><Point i={i} /></TransitionSeries.Sequence>,
         ])}
         <TransitionSeries.Transition presentation={wipe({ direction: "from-bottom" })} timing={linearTiming({ durationInFrames: T, easing: Easing.inOut(Easing.cubic) })} />
-        <TransitionSeries.Sequence name="End" durationInFrames={END}><End /></TransitionSeries.Sequence>
+        <TransitionSeries.Sequence name="End" durationInFrames={tl.end}><End /></TransitionSeries.Sequence>
       </TransitionSeries>
       <Sfx />
+      {voice && <Voice voice={voice} />}
     </AbsoluteFill>
+    </TL.Provider>
   );
 };
