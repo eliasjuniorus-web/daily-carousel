@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts PhoneChecksV2 out/phone-checks-v2.mp4 --preferred-effect-backend=webgl2",
+    "render": "remotion render src/index.ts PhoneChecksV2 out/phone-checks-v2-raw.mp4 --preferred-effect-backend=webgl2 && ./master.sh out/phone-checks-v2-raw.mp4 out/phone-checks-v2.mp4",
     "render:voice": "remotion render src/index.ts PhoneChecksVoiceHolden out/voice-holden-raw.mp4 --preferred-effect-backend=webgl2 && ./master.sh out/voice-holden-raw.mp4 out/voice-holden.mp4"
   },
   "dependencies": {
