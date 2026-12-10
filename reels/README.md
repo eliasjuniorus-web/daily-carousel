@@ -8,7 +8,8 @@ Nothing in this folder is used by the daily carousel run.
 - `PhoneChecksVoiceHolden` and `PhoneChecksVoiceReid`: the same reel with a voiceover and music. Each
   voice line plays on its own scene, and the scenes stretch to fit it (`timeline()` in `src/Reel2.tsx`).
   The music is turned down while the voice talks. Finished files: `out/voice-holden.mp4` and
-  `out/voice-reid.mp4`. These are AI voices, so turn on Instagram's AI label when posting one.
+  `out/voice-reid.mp4`. Holden is the one picked for posting (`npm run render:voice`). These are AI
+  voices, so turn on Instagram's AI label when posting one.
 - `PhoneChecks` (`src/Reel.tsx`): the first, simpler version.
 
 ## Make a video
