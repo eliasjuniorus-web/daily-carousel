@@ -5,8 +5,9 @@ import {
   AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing,
   Sequence, delayRender, continueRender, cancelRender,
 } from "remotion";
-import { TransitionSeries, springTiming } from "@remotion/transitions";
+import { TransitionSeries, springTiming, linearTiming } from "@remotion/transitions";
 import { slide } from "@remotion/transitions/slide";
+import { wipe } from "@remotion/transitions/wipe";
 import { VOICES, VoiceName } from "./vo";
 
 const fontHandle = delayRender("Loading Geist");
@@ -577,23 +578,13 @@ const Voice: React.FC<{ voice: VoiceName }> = ({ voice }) => {
   );
 };
 
-// The end card wipes up from the bottom over point 5, like wipe({ direction: "from-bottom" }) with an
-// eased linear timing. It is drawn here rather than as a TransitionSeries transition: scene 5 comes in
-// with motion blur, which renders it through a canvas, and clipping that canvas for the wipe left some
-// frames black when rendering.
-const WipeUp: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const p = ease(useCurrentFrame(), 0, T) * 100;
-  return (
-    <AbsoluteFill style={{ clipPath: `polygon(0% 100%, 100% 100%, 100% ${100 - p}%, 0% ${100 - p}%)` }}>
-      {children}
-    </AbsoluteFill>
-  );
-};
-
 export const Reel2: React.FC<{ voice?: VoiceName }> = ({ voice }) => {
   const tl = React.useMemo(() => timeline(voice), [voice]);
   const whip = springTiming({ config: { damping: 200 }, durationInFrames: T });
   const blur = { shutterAngle: 180, samples: 8 };
+  // Scene 5 comes in with motion blur, so it is drawn through a canvas. The wipe out of it has to be
+  // drawn the same way (zero blur, so it looks like a plain wipe), or some of its frames render black.
+  const noBlur = { shutterAngle: 0, samples: 1 };
   return (
     <TL.Provider value={tl}>
     <AbsoluteFill>
@@ -603,8 +594,10 @@ export const Reel2: React.FC<{ voice?: VoiceName }> = ({ voice }) => {
           <TransitionSeries.Transition key={`t${i}`} presentation={slide({ direction: "from-right" })} timing={whip} motionBlur={blur} />,
           <TransitionSeries.Sequence key={`p${i}`} name={`Point ${i + 1}`} durationInFrames={tl.v[i] + T}><Point i={i} /></TransitionSeries.Sequence>,
         ])}
+        <TransitionSeries.Transition presentation={wipe({ direction: "from-bottom" })}
+          timing={linearTiming({ durationInFrames: T, easing: Easing.inOut(Easing.cubic) })} motionBlur={noBlur} />
+        <TransitionSeries.Sequence name="End" durationInFrames={tl.end}><End /></TransitionSeries.Sequence>
       </TransitionSeries>
-      <Sequence name="End" from={tl.endStart} durationInFrames={tl.end}><WipeUp><End /></WipeUp></Sequence>
       <Sfx />
       {voice && <Voice voice={voice} />}
     </AbsoluteFill>

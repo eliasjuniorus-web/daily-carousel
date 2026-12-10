@@ -10,6 +10,11 @@ in="$1"; out="$2"
 bad=$(ffmpeg -hide_banner -nostats -i "$in" -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-" -f null - 2>/dev/null |
   awk '/^frame:/{for(i=1;i<=NF;i++) if($i ~ /^frame:/){split($i,b,":"); n=b[2]}}
        /YAVG/{split($0,c,"="); y=c[2]+0; if (y>250 || (n>0 && (y-p>60 || p-y>60))) printf "frame %d brightness %.0f (before %.0f)\n", n, y, p; p=y}')
+# A frame where part of a scene failed to draw has a patch of pure black, which the design never uses
+# (good frames stay under 0.5%).
+black=$(ffmpeg -hide_banner -nostats -i "$in" -vf "lutyuv=y='if(lt(val\,6)\,255\,0)',signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-" -f null - 2>/dev/null |
+  grep -o "YAVG=[0-9.]*" | cut -d= -f2 | awk '{v=$1/255*100; if (v>1) printf "frame %d is %.1f%% pure black\n", NR-1, v}')
+bad="$bad$black"
 if [ -n "$bad" ]; then echo "Broken frames in $in, not mastering:"; echo "$bad"; exit 1; fi
 
 stats=$(ffmpeg -hide_banner -nostats -i "$in" -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
