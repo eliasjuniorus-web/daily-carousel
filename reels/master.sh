@@ -1,7 +1,17 @@
 #!/usr/bin/env bash
-# Bring a rendered reel's audio to -14 LUFS (true peak -1.5 dB) with two-pass loudnorm; video is copied untouched.
+# Finish a rendered reel: check the picture for broken frames, then bring the audio to -14 LUFS
+# (true peak -1.5 dB) with two-pass loudnorm. The video stream is copied untouched.
+# Usage: ./master.sh out/name-raw.mp4 out/name.mp4
 set -euo pipefail
 in="$1"; out="$2"
+
+# A broken frame is blank white, or a sudden jump in brightness. The motion blur can produce these
+# if it falls back badly, which is why renders use --preferred-effect-backend=webgl2.
+bad=$(ffmpeg -hide_banner -nostats -i "$in" -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-" -f null - 2>/dev/null |
+  awk '/^frame:/{for(i=1;i<=NF;i++) if($i ~ /^frame:/){split($i,b,":"); n=b[2]}}
+       /YAVG/{split($0,c,"="); y=c[2]+0; if (y>250 || (n>0 && (y-p>60 || p-y>60))) printf "frame %d brightness %.0f (before %.0f)\n", n, y, p; p=y}')
+if [ -n "$bad" ]; then echo "Broken frames in $in, not mastering:"; echo "$bad"; exit 1; fi
+
 stats=$(ffmpeg -hide_banner -nostats -i "$in" -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
 get() { echo "$stats" | python3 -I -c "import json,sys; print(json.load(sys.stdin)['$1'])"; }
 ffmpeg -v error -y -i "$in" -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(get input_i):measured_TP=$(get input_tp):measured_LRA=$(get input_lra):measured_thresh=$(get input_thresh):offset=$(get target_offset):linear=true,aresample=48000" -c:a aac -b:a 192k -movflags +faststart "$out"

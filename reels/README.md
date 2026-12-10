@@ -21,10 +21,14 @@ npm run render    # writes out/phone-checks-v2.mp4
 ```
 
 In a cloud session, render with the browser that is already installed:
-`npx remotion render src/index.ts PhoneChecksV2 out/phone-checks-v2.mp4 --browser-executable=/opt/pw-browsers/chromium_headless_shell`
+`npx remotion render src/index.ts PhoneChecksV2 out/phone-checks-v2.mp4 --preferred-effect-backend=webgl2 --browser-executable=/opt/pw-browsers/chromium_headless_shell`
+
+Always render with `--preferred-effect-backend=webgl2` (the npm scripts do). Without it, the motion blur
+tries the GPU path, and on a machine without a GPU some frames come out blank white or half black.
 
 The voice versions are then brought to Instagram's loudness (-14 LUFS, peak -1.5 dB) without touching
-the picture: `./master.sh out/voice-holden-raw.mp4 out/voice-holden.mp4`.
+the picture: `./master.sh out/voice-holden-raw.mp4 out/voice-holden.mp4`. It first checks every frame
+and stops if it finds a blank or broken one.
 
 ### Changing the voice or the words
 
