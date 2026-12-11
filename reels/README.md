@@ -32,6 +32,12 @@ Nothing in this folder is used by the daily carousel run.
   the extras and the short form folds into a paper plane. Words and timing in `src/formTimeline.ts`;
   `CheckFormHolden` fits each beat to Holden's lines (`src/formVo.ts`, `public/vo/form-holden/`). Finished
   file: `out/check-form-holden.mp4`, rebuilt with `npm run render:form`. Post notes: `posts/check-form.md`.
+- `CheckProfile` (`src/Profile.tsx`): Reel 5, "Your Google profile: fill these in first", in the particles
+  style: a business profile card made of light. A "?" glows in each empty spot, then particles stream into
+  each row as Holden names it while a ring counts to 5/5. Words and timing in `src/profileTimeline.ts`;
+  `CheckProfileHolden` fits each beat to Holden's lines (`src/profileVo.ts`, `public/vo/profile-holden/`).
+  Finished file: `out/check-profile-holden.mp4`, rebuilt with `npm run render:profile`. Post notes:
+  `posts/check-profile.md`.
 - `StyleSampler` (`src/Sampler.tsx`): a 25-second test, not for posting. It says one line, "Can customers
   reach you?", in five motion styles (kinetic type, blueprint line drawing, isometric 3D, particles,
   paper cut-out), then asks which style to use. It has music but no voice. Build it with `npm run render:sampler`.

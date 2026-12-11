@@ -10,6 +10,7 @@
     "render:contact": "remotion render src/index.ts CheckContactHolden out/check-contact-holden-raw.mp4 --preferred-effect-backend=webgl2 && EXPECT_BRIGHT=$(node --experimental-strip-types --no-warnings scripts/contact-bright.ts holden) ./master.sh out/check-contact-holden-raw.mp4 out/check-contact-holden.mp4",
     "render:stranger": "remotion render src/index.ts CheckStrangerHolden out/check-stranger-holden-raw.mp4 --preferred-effect-backend=webgl2 && ./master.sh out/check-stranger-holden-raw.mp4 out/check-stranger-holden.mp4",
     "render:form": "remotion render src/index.ts CheckFormHolden out/check-form-holden-raw.mp4 --preferred-effect-backend=webgl2 && ./master.sh out/check-form-holden-raw.mp4 out/check-form-holden.mp4",
+    "render:profile": "remotion render src/index.ts CheckProfileHolden out/check-profile-holden-raw.mp4 --preferred-effect-backend=webgl2 && ./master.sh out/check-profile-holden-raw.mp4 out/check-profile-holden.mp4",
     "render:sampler": "remotion render src/index.ts StyleSampler out/style-sampler-raw.mp4 --preferred-effect-backend=webgl2 && EXPECT_BRIGHT=0-4,16-31,42-44,135-139,270-274,405-409,540-544,675-679 ./master.sh out/style-sampler-raw.mp4 out/style-sampler.mp4"
   },
   "dependencies": {
