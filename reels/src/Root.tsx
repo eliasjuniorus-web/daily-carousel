@@ -8,6 +8,7 @@ import { Contact, contactDuration } from "./Contact";
 import { Stranger, strangerDuration } from "./Stranger";
 import { Form, formDuration } from "./Form";
 import { Profile, profileDuration } from "./Profile";
+import { Review, reviewDuration } from "./Review";
 
 const V = { fps: 30, width: 1080, height: 1920 } as const;
 
@@ -33,6 +34,9 @@ export const Root: React.FC = () => (
       defaultProps={{ voice: "holden" as const }} {...V} />
     <Composition id="CheckProfile" component={Profile} durationInFrames={profileDuration()} {...V} />
     <Composition id="CheckProfileHolden" component={Profile} durationInFrames={profileDuration("holden")}
+      defaultProps={{ voice: "holden" as const }} {...V} />
+    <Composition id="CheckReviews" component={Review} durationInFrames={reviewDuration()} {...V} />
+    <Composition id="CheckReviewsHolden" component={Review} durationInFrames={reviewDuration("holden")}
       defaultProps={{ voice: "holden" as const }} {...V} />
     <Composition id="StyleSampler" component={Sampler} durationInFrames={SAMPLER_DURATION} {...V} />
   </>

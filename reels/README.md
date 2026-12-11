@@ -38,6 +38,13 @@ Nothing in this folder is used by the daily carousel run.
   `CheckProfileHolden` fits each beat to Holden's lines (`src/profileVo.ts`, `public/vo/profile-holden/`).
   Finished file: `out/check-profile-holden.mp4`, rebuilt with `npm run render:profile`. Post notes:
   `posts/check-profile.md`.
+- `CheckReviews` (`src/Review.tsx`): Reel 6, "Asking for reviews without the awkward part", in the
+  kinetic type style: big words rise from masks on hard navy and brass cuts, a text message types itself
+  ("Hi Sam, thanks for having us out today.") with one review link, nine more get sent for "every
+  customer", "anything" is struck out, and a recap ticks off the three steps. Words and timing in
+  `src/reviewTimeline.ts`; `CheckReviewsHolden` fits each beat to Holden's lines (`src/reviewVo.ts`,
+  `public/vo/review-holden/`). Finished file: `out/check-reviews-holden.mp4`, rebuilt with
+  `npm run render:reviews`. Post notes: `posts/check-reviews.md`.
 - `StyleSampler` (`src/Sampler.tsx`): a 25-second test, not for posting. It says one line, "Can customers
   reach you?", in five motion styles (kinetic type, blueprint line drawing, isometric 3D, particles,
   paper cut-out), then asks which style to use. It has music but no voice. Build it with `npm run render:sampler`.

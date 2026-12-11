@@ -13,6 +13,8 @@ can check today, on made-up demo screens, then ends with "Send me a message. I'l
   sampler (`StyleSampler`, `src/Sampler.tsx`): kinetic type, blueprint line drawing, isometric 3D,
   particles and paper cut-out. Every Reel keeps the same "Check yours · 01 / 03" counter, progress
   line, ticks that pop in with a sound, and the wipe into the shared end card (`src/endcard.tsx`).
+  Reel 6 (kinetic type) fills the screen with single words, so it drops the counter and ends on a
+  numbered 01–03 recap with ticks instead.
 - Voice: Holden (AI, Higgsfield Seed Audio 1.5), cut into one file per line so each scene stretches
   to fit it. Turn on Instagram's AI label when posting.
 - Music: the bed in `public/music/bed.wav`, turned down under the voice.
@@ -36,4 +38,4 @@ can check today, on made-up demo screens, then ends with "Send me a message. I'l
 | 3 | What a stranger sees first (`CheckStranger`) | Blueprint | "Open your home page like a stranger would." | A demo home page seen through a stranger's eyes; what they must see lights up: what you do, where, one button. | Finished: `out/check-stranger-holden.mp4`, post notes in `posts/check-stranger.md` |
 | 4 | Your form has too many boxes (`CheckForm`) | Paper cut-out | "Count the boxes on your contact form." | A torn-paper form gains a box for each field Holden reads while a tag counts to six; scissors cut three away, phone and email become one box, "what do you need?" is added, the extras are kept "for the first call", and the short form folds into a paper plane. | Finished: `out/check-form-holden.mp4`, post notes in `posts/check-form.md` |
 | 5 | Your Google profile: fill these in first (`CheckProfile`) | Particles | "Is your Google profile half empty?" | A profile card made of light; a "?" glows in each empty spot, then particles stream into each row as it is named (category, hours, phone, website, photos) while a ring of particles counts to 5/5. | Finished: `out/check-profile-holden.mp4`, post notes in `posts/check-profile.md` |
-| 6 | Asking for reviews without the awkward part | Kinetic type | "Ask right after the job." | A text message types itself on the phone with one review link; the timing shown on a day's timeline. No made-up reviews on screen. | Idea |
+| 6 | Asking for reviews without the awkward part (`CheckReviews`) | Kinetic type | "Ask right after the job." | Big words on hard navy and brass cuts; a short timeline marks "job done"; a text message types itself, thanks the customer by name and adds one review link; nine more go out for every customer; "anything" is struck out; a recap ticks off the three steps. No made-up reviews on screen. | Finished: `out/check-reviews-holden.mp4`, post notes in `posts/check-reviews.md` |
