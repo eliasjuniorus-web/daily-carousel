@@ -22,6 +22,11 @@ Nothing in this folder is used by the daily carousel run.
   `out/check-contact-holden.mp4`, rebuilt with `npm run render:contact`. Post notes: `posts/check-contact.md`.
   The 3D pieces (boxes, labels pinned to points in the town) are in `src/iso.tsx`; the end card the
   series shares is in `src/endcard.tsx`.
+- `CheckStranger` (`src/Stranger.tsx`): Reel 3, "What a stranger sees first", in the blueprint style: a
+  demo home page drawn as a technical drawing, with the fold marked and callouts for what must sit above it.
+  Words and timing in `src/strangerTimeline.ts`; `CheckStrangerHolden` fits each beat to Holden's lines
+  (`src/strangerVo.ts`, `public/vo/stranger-holden/`). Finished file: `out/check-stranger-holden.mp4`,
+  rebuilt with `npm run render:stranger`. Post notes: `posts/check-stranger.md`.
 - `StyleSampler` (`src/Sampler.tsx`): a 25-second test, not for posting. It says one line, "Can customers
   reach you?", in five motion styles (kinetic type, blueprint line drawing, isometric 3D, particles,
   paper cut-out), then asks which style to use. It has music but no voice. Build it with `npm run render:sampler`.

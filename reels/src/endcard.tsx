@@ -6,7 +6,7 @@ import { B, F, PAD, Ground, Head, ease, useSpring, shake } from "./brand";
 
 export type EndCues = { t1: number; t2: number; t3: number; url: number };
 
-export const EndCard: React.FC<{ head: string; c: EndCues }> = ({ head, c }) => {
+export const EndCard: React.FC<{ head: string; c: EndCues; size?: number }> = ({ head, c, size = 124 }) => {
   const f = useCurrentFrame();
   const m = useSpring(8, { damping: 11, stiffness: 160 });
   const rise = (a: number): React.CSSProperties => ({ display: "block", opacity: ease(f, a, a + 10), transform: `translateY(${(1 - ease(f, a, a + 14)) * 24}px)` });
@@ -20,7 +20,7 @@ export const EndCard: React.FC<{ head: string; c: EndCues }> = ({ head, c }) => 
           <Img src={staticFile("mark-navy.svg")} style={{ width: "100%", height: "100%" }} />
         </div>
         <div style={{ position: "absolute", left: PAD, right: PAD, top: 600 }}>
-          <Head text={head} start={c.t1} size={124} stagger={4} />
+          <Head text={head} start={c.t1} size={size} stagger={4} />
           <div style={{ marginTop: 44, font: `400 60px/1.3 ${F.head}`, color: B.mist }}>
             <span style={rise(c.t2)}>Send me a message.</span>
             <span style={rise(c.t3)}>I'll take a look.</span>
