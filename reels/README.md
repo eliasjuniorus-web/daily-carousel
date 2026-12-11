@@ -11,6 +11,11 @@ Nothing in this folder is used by the daily carousel run.
   `out/voice-reid.mp4`. Holden is the one picked for posting (`npm run render:voice`). These are AI
   voices, so turn on Instagram's AI label when posting one.
 - `PhoneChecks` (`src/Reel.tsx`): the first, simpler version.
+- `CheckHours` (`src/Hours.tsx`): "Do your hours match?", the first Reel in the new navy and
+  Baskerville look and the first of the "Check yours" series planned in `SERIES.md`. The words and
+  timing are in `src/hoursTimeline.ts`. Until a voice is recorded it uses estimated line lengths.
+- `src/brand.tsx`: the shared look (colours, fonts, the navy blueprint ground, kinetic headlines,
+  ticks). New Reels should build on it.
 
 ## Make a video
 
@@ -41,13 +46,18 @@ and stops if it finds a blank or broken one.
 ## Assets
 
 - `public/Geist-*.woff2`: the Geist font, under the SIL Open Font License (`public/Geist-LICENSE.txt`).
+  Only the older phone-checks Reels use it.
+- `public/fonts/`: Baskervville, Libre Baskerville (italic) and Libre Franklin, from Fontsource, each
+  under the SIL Open Font License (licence files alongside).
+- `public/mark-navy.svg`: the mark recoloured for navy grounds.
 - `public/icon.svg`: the De Castro & Co. mark, copied from `assets/icon.svg`.
 - `public/sfx/*.wav`: sound effects synthesized with ffmpeg for this project (no third-party audio).
 - `public/vo/<voice>/*.wav`: the voiceover, generated with Higgsfield (Seed Audio 1.5, preset voices
   "Holden" and "Reid") and cut at the pauses into one file per line.
 - `public/music/bed.wav`: an instrumental generated with Higgsfield (ElevenLabs Music v2.5), with four
   bars looped on the beat so it runs 33 seconds.
-- The website shown on the phone is a made-up placeholder ("Your Business"), not a client.
+- The website shown on the phone is a made-up placeholder ("Your Business"), not a client. The hours
+  Reel uses "Example Plumbing", also made up.
 
 ## Licence
 

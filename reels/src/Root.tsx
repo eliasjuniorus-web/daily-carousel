@@ -2,6 +2,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { Reel, REEL_DURATION } from "./Reel";
 import { Reel2, REEL2_DURATION, timeline } from "./Reel2";
+import { Hours, hoursDuration } from "./Hours";
 
 const V = { fps: 30, width: 1080, height: 1920 } as const;
 
@@ -13,5 +14,6 @@ export const Root: React.FC = () => (
       defaultProps={{ voice: "holden" as const }} {...V} />
     <Composition id="PhoneChecksVoiceReid" component={Reel2} durationInFrames={timeline("reid").total}
       defaultProps={{ voice: "reid" as const }} {...V} />
+    <Composition id="CheckHours" component={Hours} durationInFrames={hoursDuration()} {...V} />
   </>
 );
