@@ -65,8 +65,14 @@ export const hoursTimeline = (d: number[]) => {
 };
 export type HoursTL = ReturnType<typeof hoursTimeline>;
 
+// Frames that are meant to be bright (the white "Google." card and the flash on each hard cut),
+// for master.sh's EXPECT_BRIGHT.
+export const hoursBright = (tl: HoursTL) =>
+  [[tl.A.c1, tl.A.c2 + 4], [tl.A.q, tl.A.q + 4], [tl.scenes[4].start, tl.scenes[4].start + 4]].map(([a, b]) => `${a}-${b}`).join(",");
+
 // @ts-ignore: only when run directly with node
 if (typeof process !== "undefined" && process.argv?.[1]?.endsWith("hoursTimeline.ts")) {
   const tl = hoursTimeline(HOURS_EST);
-  console.log(JSON.stringify({ total: tl.total, scenes: tl.scenes, A: tl.A, B: tl.B, C: tl.C, D: tl.D, E: tl.E, F: tl.F }));
+  if (process.argv[2] === "bright") console.log(hoursBright(tl));
+  else console.log(JSON.stringify({ total: tl.total, scenes: tl.scenes, A: tl.A, B: tl.B, C: tl.C, D: tl.D, E: tl.E, F: tl.F }));
 }
