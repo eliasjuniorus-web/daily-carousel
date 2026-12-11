@@ -16,6 +16,12 @@ Nothing in this folder is used by the daily carousel run.
   timing are in `src/hoursTimeline.ts`; `CheckHoursHolden` stretches each scene to Holden's measured lines
   (`src/hoursVo.ts`, `public/vo/hours-holden/`). Finished file: `out/check-hours-holden.mp4`, rebuilt with
   `npm run render:hours`. Cover, caption and posting notes: `posts/check-hours.md`.
+- `CheckContact` (`src/Contact.tsx`): Reel 2, "Can customers reach you?", in the isometric 3D style: one
+  model town the camera moves around. Words and timing in `src/contactTimeline.ts`; `CheckContactHolden` fits
+  each beat to Holden's lines (`src/contactVo.ts`, `public/vo/contact-holden/`). Finished file:
+  `out/check-contact-holden.mp4`, rebuilt with `npm run render:contact`. Post notes: `posts/check-contact.md`.
+  The 3D pieces (boxes, labels pinned to points in the town) are in `src/iso.tsx`; the end card the
+  series shares is in `src/endcard.tsx`.
 - `StyleSampler` (`src/Sampler.tsx`): a 25-second test, not for posting. It says one line, "Can customers
   reach you?", in five motion styles (kinetic type, blueprint line drawing, isometric 3D, particles,
   paper cut-out), then asks which style to use. It has music but no voice. Build it with `npm run render:sampler`.
@@ -44,7 +50,8 @@ and stops if it finds a blank or broken one.
 
 1. Generate the new read as one file, with a short pause between sentences.
 2. Cut it into one file per sentence: `python3 cut_vo.py new.wav public/vo/<name> 12`. It prints each
-   line's length in frames.
+   line's length in frames. If a comma inside a sentence made its own pause, the count comes out one
+   too many: add the number of the first half to join it to the next, e.g. `... 15 11` (used for Reel 2).
 3. Add those lengths to `src/vo.ts`, with when "Your website", "looks fine" and "on a laptop." start
    inside line 01, then add a composition for the new voice in `src/Root.tsx`.
 

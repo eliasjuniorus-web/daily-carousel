@@ -9,9 +9,10 @@ can check today, on made-up demo screens, then ends with "Send me a message. I'l
 - Look (`src/brand.tsx`): navy #0F1D30 grounds with a faint blueprint grid, white #FCFDFE cards,
   brass #B08D57 / #CFAE74 / #8A6A35. Headlines in Baskervville with italic brass words, labels in
   Libre Baskerville italic, screens and small text in Libre Franklin. No ivory, no Geist.
-- Motion: hard flash cuts on the opening words, whips with motion blur between scenes, lines that
-  draw themselves, ticks that pop in with a sound, a "Check yours · 01 / 04" counter and a progress
-  line, and a wipe into the end card.
+- Motion style: one per Reel, so the series never repeats itself. The five are in the style
+  sampler (`StyleSampler`, `src/Sampler.tsx`): kinetic type, blueprint line drawing, isometric 3D,
+  particles and paper cut-out. Every Reel keeps the same "Check yours · 01 / 03" counter, progress
+  line, ticks that pop in with a sound, and the wipe into the shared end card (`src/endcard.tsx`).
 - Voice: Holden (AI, Higgsfield Seed Audio 1.5), cut into one file per line so each scene stretches
   to fit it. Turn on Instagram's AI label when posting.
 - Music: the bed in `public/music/bed.wav`, turned down under the voice.
@@ -22,17 +23,17 @@ can check today, on made-up demo screens, then ends with "Send me a message. I'l
 
 ## Cost per Reel
 
-- Voice, one take: about 1.7 credits. A second take, if a line needs it: another 1.7.
+- Voice, one take: about 1.8–2 credits. A second take, if a line needs it: the same again.
 - Music: reuse the current bed (free), or a new 30-second track: about 4.4 credits.
 - Rendering here: free.
 
 ## The six
 
-| # | Reel | Hook | The visual idea | Status |
-|---|------|------|-----------------|--------|
-| 1 | Do your hours match? (`CheckHours`) | "Your website. Google. Facebook. Do your hours match?" | Three listings disagree, brass lines and ≠ marks connect them; a clock rolls to 5:30 and a CLOSED sign swings on the door; a 3x3 checklist ticks off hours, phone and address; changing one card updates the others. | Finished: `out/check-hours-holden.mp4`, post notes in `posts/check-hours.md` |
-| 2 | Is your contact page losing calls? | "Someone wants to call you. Can they?" | The phone from the first Reel: tap the number, the call sheet slides up; a form with too many boxes; the map and hours. | Idea |
-| 3 | What a stranger sees first | "Open your home page like a stranger would." | A demo home page seen through a stranger's eyes; what they must see lights up: what you do, where, one button. | Idea |
-| 4 | Your form has too many boxes | "Count the boxes on your contact form." | Form fields fold away one by one while a counter drops; the short form sends. | Idea |
-| 5 | Your Google profile: fill these in first | "Is your Google profile half empty?" | A profile card fills in section by section, with a progress ring: category, hours, phone, website, photos. | Idea |
-| 6 | Asking for reviews without the awkward part | "Ask right after the job." | A text message types itself on the phone with one review link; the timing shown on a day's timeline. No made-up reviews on screen. | Idea |
+| # | Reel | Style | Hook | The visual idea | Status |
+|---|------|-------|------|-----------------|--------|
+| 1 | Do your hours match? (`CheckHours`) | Cards and flash cuts | "Your website. Google. Facebook. Do your hours match?" | Three listings disagree, brass lines and ≠ marks connect them; a clock rolls to 5:30 and a CLOSED sign swings on the door; a 3x3 checklist ticks off hours, phone and address; changing one card updates the others. | Finished: `out/check-hours-holden.mp4`, post notes in `posts/check-hours.md` |
+| 2 | Can customers reach you? (`CheckContact`) | Isometric 3D | "Someone wants to call you. Can they?" | A small model town: the customer's house, your shop and three ways in. The call travels to the phone, an envelope flies to the mailbox, roads draw and lead to the door. When one breaks, the customer's call goes to "Someone else". | Finished: `out/check-contact-holden.mp4`, post notes in `posts/check-contact.md` |
+| 3 | What a stranger sees first | Blueprint | "Open your home page like a stranger would." | A demo home page seen through a stranger's eyes; what they must see lights up: what you do, where, one button. | Idea |
+| 4 | Your form has too many boxes | Paper cut-out | "Count the boxes on your contact form." | Form fields fold away one by one while a counter drops; the short form sends. | Idea |
+| 5 | Your Google profile: fill these in first | Particles | "Is your Google profile half empty?" | A profile card fills in section by section, with a progress ring: category, hours, phone, website, photos. | Idea |
+| 6 | Asking for reviews without the awkward part | Kinetic type | "Ask right after the job." | A text message types itself on the phone with one review link; the timing shown on a day's timeline. No made-up reviews on screen. | Idea |

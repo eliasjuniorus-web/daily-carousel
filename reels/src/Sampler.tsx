@@ -6,6 +6,7 @@ import {
   AbsoluteFill, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring, Easing, delayRender, continueRender,
 } from "remotion";
 import { B, F, PAD, Ground, Head, Tick, clamp, ease, useSpring, type Tone } from "./brand";
+import { Box } from "./iso";
 
 const SEG = 135, END = 90;
 export const SAMPLER_DURATION = SEG * 5 + END;
@@ -171,20 +172,6 @@ const Blueprint: React.FC = () => {
 };
 
 // ---------- 3. isometric 3D ----------
-type BoxP = { x: number; y: number; w: number; d: number; h: number; top: string; a: string; b: string; children?: React.ReactNode; side?: React.ReactNode };
-const Box: React.FC<BoxP> = ({ x, y, w, d, h, top, a, b, children, side }) => {
-  const face: React.CSSProperties = { position: "absolute", boxSizing: "border-box", outline: "1px solid rgba(207,174,116,0.35)", backfaceVisibility: "visible" };
-  return (
-    <div style={{ position: "absolute", left: 0, top: 0, transformStyle: "preserve-3d" }}>
-      <div style={{ ...face, left: x, top: y, width: w, height: d, background: top, transform: `translateZ(${h}px)` }} />
-      <div style={{ ...face, left: x, top: y + d, width: w, height: h, background: a, transformOrigin: "top left", transform: "rotateX(90deg) scaleY(-1) translateY(-100%)", overflow: "hidden" }}>{children}</div>
-      <div style={{ ...face, left: x, top: y, width: w, height: h, background: a, transformOrigin: "top left", transform: "rotateX(90deg) scaleY(-1) translateY(-100%)" }} />
-      <div style={{ ...face, left: x + w, top: y, width: h, height: d, background: b, transformOrigin: "top left", transform: "rotateY(-90deg)", overflow: "hidden" }}>{side}</div>
-      <div style={{ ...face, left: x, top: y, width: h, height: d, background: b, transformOrigin: "top left", transform: "rotateY(-90deg)" }} />
-    </div>
-  );
-};
-
 const Iso: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();

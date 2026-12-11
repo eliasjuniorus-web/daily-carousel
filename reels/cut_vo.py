@@ -1,5 +1,9 @@
 """Cut a voiceover into its sentences at the pauses, write one wav per line,
-and print each line's length in frames (30 fps)."""
+and print each line's length in frames (30 fps).
+
+python -I cut_vo.py voice.wav outdir N [join]
+`join` (optional) lists pieces, counted from 1, to join to the piece after them, for a line
+whose comma made its own pause: "11" joins pieces 11 and 12 into one line."""
 import sys, re, json, math, subprocess, os
 src, outdir, expected = sys.argv[1], sys.argv[2], int(sys.argv[3])
 FPS = 30
@@ -18,6 +22,10 @@ for s, e in zip(starts, ends):
     if s <= onset + 0.05: cur = e; continue
     segs.append([cur, s]); cur = e
 segs.append([cur, offset])
+if len(sys.argv) > 4:
+    for k in sorted((int(x) for x in sys.argv[4].split(",")), reverse=True):
+        segs[k - 1] = [segs[k - 1][0], segs[k][1]]
+        del segs[k]
 assert len(segs) == expected, f"found {len(segs)} lines, expected {expected}: {segs}"
 os.makedirs(outdir, exist_ok=True)
 out = []
