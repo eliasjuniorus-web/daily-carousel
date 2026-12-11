@@ -5,6 +5,7 @@ import React from "react";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring, Easing } from "remotion";
 import { B, F, PAD, Ground, Head, Tick, clamp, ease } from "./brand";
+import { CoverTitle } from "./brand";
 import { Handset, PinIcon } from "./iso";
 import { EndCard, WipeIn } from "./endcard";
 import { strangerTimeline, STRANGER_EST, T, type StrangerTL } from "./strangerTimeline";
@@ -272,7 +273,7 @@ const hits = (tl: StrangerTL, voiced: boolean): Hit[] => {
     [at[7] + 2, "whoosh", 0.22], [at[7] + 12, "pop", 0.45], [at[7] + d[7] - 4, "tick", 0.5],
     [at[8] + 2, "riser", 0.2], ...[8, 12, 16].map((a): Hit => [at[8] + a, "pop", 0.3]), [at[8] + 30, "ding", 0.35],
     [at[9] + 8, "boom", 0.6], [at[9] + 8, "tap", 0.6],
-    [s - 22, "riser", 0.4], [s + 8, "boom", 0.7], [s + E.url + 6, "pop", 0.4],
+    [s - 22, "riser", 0.4], [s + 8, "boom", 0.7], [s + E.t2 + 22, "pop", 0.4],
   ];
   return voiced ? list.map(([a, n, v]): Hit => [a, n, v * 0.8]) : list;
 };
@@ -318,3 +319,12 @@ export const Stranger: React.FC<{ voice?: StrangerVoice }> = ({ voice }) => {
     </TL.Provider>
   );
 };
+
+// ---------- cover ----------
+// The still used as this Reel's cover on Instagram. CoverTitle (brand.tsx) sets the title; the
+// Reel's own picture goes below it, inside y 900 to 1560.
+export const StrangerCover: React.FC = () => (
+  <Ground>
+    <CoverTitle text={"What does a\nstranger *see?*"} />
+  </Ground>
+);

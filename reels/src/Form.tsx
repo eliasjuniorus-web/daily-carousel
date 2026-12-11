@@ -4,6 +4,7 @@ import React from "react";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile, useCurrentFrame, interpolate } from "remotion";
 import { B, F, PAD, Ground, Head, Tick, clamp, ease } from "./brand";
+import { CoverTitle } from "./brand";
 import { Handset } from "./iso";
 import { EndCard, WipeIn } from "./endcard";
 import { formTimeline, FORM_EST, T, type FormTL } from "./formTimeline";
@@ -367,7 +368,7 @@ const hits = (tl: FormTL, voiced: boolean): Hit[] => {
     [at[11] + 4, "pop", 0.45], [at[11] + d[11] - 2, "tick", 0.5],
     [at[12] + 2, "whoosh", 0.3], ...[12, 16, 20].map((a): Hit => [at[12] + a, "pop", 0.3]),
     [at[13] + 6, "tap", 0.6], [foldAt, "key", 0.4], [foldAt + 2, "key", 0.4], [foldAt + 6, "whoosh", 0.45], [foldAt + 22, "ding", 0.4],
-    [s - 22, "riser", 0.4], [s + 8, "boom", 0.7], [s + E.url + 6, "pop", 0.4],
+    [s - 22, "riser", 0.4], [s + 8, "boom", 0.7], [s + E.t2 + 22, "pop", 0.4],
   ];
   return voiced ? list.map(([a, n, v]): Hit => [a, n, v * 0.8]) : list;
 };
@@ -413,3 +414,12 @@ export const Form: React.FC<{ voice?: FormVoice }> = ({ voice }) => {
     </TL.Provider>
   );
 };
+
+// ---------- cover ----------
+// The still used as this Reel's cover on Instagram. CoverTitle (brand.tsx) sets the title; the
+// Reel's own picture goes below it, inside y 900 to 1560.
+export const FormCover: React.FC = () => (
+  <Ground grid={false}>
+    <CoverTitle text={"Too many *boxes*\non your form?"} />
+  </Ground>
+);

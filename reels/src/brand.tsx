@@ -96,14 +96,16 @@ export const Head: React.FC<{
 }> = ({ text, start, size, color = B.white, accent = B.brassLt, stagger = 3, weight = 500, lineHeight = 1.02, style, slam }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const words = text.split(" ");
+  // "\n" in the text forces a line break, so a headline never ends on a one-word line
+  const words = text.replace(/\n/g, " \n ").split(" ").filter(Boolean);
   // *one or more words* are italic brass
   let on = false;
-  const italic = words.map((w) => { if (w.startsWith("*")) on = true; const it = on; if (w.endsWith("*")) on = false; return it; });
+  const italic = words.map((w) => { if (w === "\n") return on; if (w.startsWith("*")) on = true; const it = on; if (w.endsWith("*")) on = false; return it; });
   return (
     <div style={{ display: "flex", flexWrap: "wrap", columnGap: "0.26em", font: `${weight} ${size}px/${lineHeight} ${F.head}`,
       letterSpacing: "-0.015em", fontVariantNumeric: "lining-nums", color, ...style }}>
       {words.map((raw, i) => {
+        if (raw === "\n") return <span key={i} style={{ flexBasis: "100%", height: 0 }} />;
         const it = italic[i];
         const w = raw.replace(/\*/g, "");
         const f = frame - start - i * stagger;
@@ -139,3 +141,58 @@ export const Tick: React.FC<{ p: number; size?: number; draw?: number; fill?: st
       pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} />
   </svg>
 );
+
+// ---------- the "Check yours" strip ----------
+// Label on the left, an optional step counter on the right, and a rule under them that fills with
+// brass as the Reel moves on (pass `progress` 0..1). Sized to be read on a phone, and it sits just
+// under the top 250 px that Instagram covers. `show` is its opacity (0..1).
+export const Hud: React.FC<{ show: number; step?: number; total?: number; progress?: number; label?: string; color?: string }> = ({
+  show, step, total, progress, label = "Check yours", color = B.brassLt,
+}) => {
+  if (show <= 0) return null;
+  const two = (n: number) => String(n).padStart(2, "0");
+  return (
+    <AbsoluteFill style={{ opacity: show, pointerEvents: "none" }}>
+      <div style={{ position: "absolute", left: PAD, top: 258, display: "flex", alignItems: "center", gap: 16, font: `italic 400 38px/1 ${F.label}`, color }}>
+        <span style={{ width: 12, height: 12, background: B.brass }} />{label}
+      </div>
+      {step !== undefined && total !== undefined && (
+        <div style={{ position: "absolute", right: PAD, top: 263, font: `600 30px/1 ${F.ui}`, letterSpacing: "0.2em", color: B.mist }}>{two(step)} / {two(total)}</div>
+      )}
+      <div style={{ position: "absolute", left: PAD, right: PAD, top: 318, height: 2, background: "rgba(207,174,116,0.28)" }}>
+        {progress !== undefined && <div style={{ position: "absolute", inset: 0, background: B.brass, transform: `scaleX(${Math.max(0, Math.min(1, progress))})`, transformOrigin: "left" }} />}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// ---------- cover title ----------
+// The still title on a Reel's cover. Instagram's profile grid shows the middle 3:4 of the cover
+// (y 240 to 1680), so the title sits high in that area and the Reel's picture goes below it
+// (roughly y 900 to 1560). Words in *stars* are italic brass and "\n" breaks the line.
+export const CoverTitle: React.FC<{ text: string; size?: number; top?: number; kicker?: string | null; color?: string; accent?: string }> = ({
+  text, size = 150, top = 420, kicker = "Check yours", color = B.white, accent = B.brassLt,
+}) => {
+  let on = false;
+  return (
+    <>
+      {kicker && (
+        <div style={{ position: "absolute", left: PAD, top: top - 92, display: "flex", alignItems: "center", gap: 18, font: `italic 400 44px/1 ${F.label}`, color: accent }}>
+          <span style={{ width: 14, height: 14, background: B.brass }} />{kicker}
+        </div>
+      )}
+      <div style={{ position: "absolute", left: PAD, right: PAD, top, font: `500 ${size}px/1.02 ${F.head}`, letterSpacing: "-0.015em", color }}>
+        {text.split("\n").map((line, k) => (
+          <div key={k}>
+            {line.split(" ").filter(Boolean).map((raw, i) => {
+              if (raw.startsWith("*")) on = true;
+              const it = on;
+              if (raw.endsWith("*")) on = false;
+              return <span key={i} style={{ fontStyle: it ? "italic" : "normal", color: it ? accent : undefined }}>{raw.replace(/\*/g, "")}{" "}</span>;
+            })}
+          </div>
+        ))}
+      </div>
+    </>
+  );
+};

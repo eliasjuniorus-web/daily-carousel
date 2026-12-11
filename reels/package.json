@@ -4,15 +4,16 @@
   "version": "0.0.0",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts PhoneChecksV2 out/phone-checks-v2-raw.mp4 --preferred-effect-backend=webgl2 && ./master.sh out/phone-checks-v2-raw.mp4 out/phone-checks-v2.mp4",
-    "render:voice": "remotion render src/index.ts PhoneChecksVoiceHolden out/voice-holden-raw.mp4 --preferred-effect-backend=webgl2 && ./master.sh out/voice-holden-raw.mp4 out/voice-holden.mp4",
-    "render:hours": "remotion render src/index.ts CheckHoursHolden out/check-hours-holden-raw.mp4 --preferred-effect-backend=webgl2 && EXPECT_BRIGHT=$(node --experimental-strip-types --no-warnings scripts/hours-bright.ts holden) ./master.sh out/check-hours-holden-raw.mp4 out/check-hours-holden.mp4",
-    "render:contact": "remotion render src/index.ts CheckContactHolden out/check-contact-holden-raw.mp4 --preferred-effect-backend=webgl2 && EXPECT_BRIGHT=$(node --experimental-strip-types --no-warnings scripts/contact-bright.ts holden) ./master.sh out/check-contact-holden-raw.mp4 out/check-contact-holden.mp4",
-    "render:stranger": "remotion render src/index.ts CheckStrangerHolden out/check-stranger-holden-raw.mp4 --preferred-effect-backend=webgl2 && ./master.sh out/check-stranger-holden-raw.mp4 out/check-stranger-holden.mp4",
-    "render:form": "remotion render src/index.ts CheckFormHolden out/check-form-holden-raw.mp4 --preferred-effect-backend=webgl2 && ./master.sh out/check-form-holden-raw.mp4 out/check-form-holden.mp4",
-    "render:profile": "remotion render src/index.ts CheckProfileHolden out/check-profile-holden-raw.mp4 --preferred-effect-backend=webgl2 && ./master.sh out/check-profile-holden-raw.mp4 out/check-profile-holden.mp4",
-    "render:reviews": "remotion render src/index.ts CheckReviewsHolden out/check-reviews-holden-raw.mp4 --preferred-effect-backend=webgl2 && EXPECT_BRIGHT=$(node --experimental-strip-types --no-warnings scripts/review-bright.ts holden) ./master.sh out/check-reviews-holden-raw.mp4 out/check-reviews-holden.mp4",
-    "render:sampler": "remotion render src/index.ts StyleSampler out/style-sampler-raw.mp4 --preferred-effect-backend=webgl2 && EXPECT_BRIGHT=0-4,16-31,42-44,135-139,270-274,405-409,540-544,675-679 ./master.sh out/style-sampler-raw.mp4 out/style-sampler.mp4"
+    "render": "remotion render src/index.ts PhoneChecksV2 out/phone-checks-v2-raw.mp4 --preferred-effect-backend=webgl2 --color-space=bt709 && ./master.sh out/phone-checks-v2-raw.mp4 out/phone-checks-v2.mp4",
+    "render:voice": "remotion render src/index.ts PhoneChecksVoiceHolden out/voice-holden-raw.mp4 --preferred-effect-backend=webgl2 --color-space=bt709 && ./master.sh out/voice-holden-raw.mp4 out/voice-holden.mp4",
+    "render:hours": "remotion render src/index.ts CheckHoursHolden out/check-hours-holden-raw.mp4 --preferred-effect-backend=webgl2 --color-space=bt709 && EXPECT_BRIGHT=$(node --experimental-strip-types --no-warnings scripts/hours-bright.ts holden) ./master.sh out/check-hours-holden-raw.mp4 out/check-hours-holden.mp4",
+    "render:contact": "remotion render src/index.ts CheckContactHolden out/check-contact-holden-raw.mp4 --preferred-effect-backend=webgl2 --color-space=bt709 && EXPECT_BRIGHT=$(node --experimental-strip-types --no-warnings scripts/contact-bright.ts holden) ./master.sh out/check-contact-holden-raw.mp4 out/check-contact-holden.mp4",
+    "render:stranger": "remotion render src/index.ts CheckStrangerHolden out/check-stranger-holden-raw.mp4 --preferred-effect-backend=webgl2 --color-space=bt709 && ./master.sh out/check-stranger-holden-raw.mp4 out/check-stranger-holden.mp4",
+    "render:form": "remotion render src/index.ts CheckFormHolden out/check-form-holden-raw.mp4 --preferred-effect-backend=webgl2 --color-space=bt709 && ./master.sh out/check-form-holden-raw.mp4 out/check-form-holden.mp4",
+    "render:profile": "remotion render src/index.ts CheckProfileHolden out/check-profile-holden-raw.mp4 --preferred-effect-backend=webgl2 --color-space=bt709 && ./master.sh out/check-profile-holden-raw.mp4 out/check-profile-holden.mp4",
+    "render:reviews": "remotion render src/index.ts CheckReviewsHolden out/check-reviews-holden-raw.mp4 --preferred-effect-backend=webgl2 --color-space=bt709 && EXPECT_BRIGHT=$(node --experimental-strip-types --no-warnings scripts/review-bright.ts holden) ./master.sh out/check-reviews-holden-raw.mp4 out/check-reviews-holden.mp4",
+    "covers": "for c in Hours:hours Contact:contact Stranger:stranger Form:form Profile:profile Reviews:reviews; do remotion still src/index.ts Cover${c%%:*} out/check-${c##*:}-cover.jpg --image-format=jpeg --jpeg-quality=92; done",
+    "render:sampler": "remotion render src/index.ts StyleSampler out/style-sampler-raw.mp4 --preferred-effect-backend=webgl2 --color-space=bt709 && EXPECT_BRIGHT=0-4,16-31,42-44,135-139,270-274,405-409,540-544,675-679 ./master.sh out/style-sampler-raw.mp4 out/style-sampler.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.549",

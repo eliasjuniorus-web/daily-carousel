@@ -5,6 +5,7 @@ import React from "react";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring, delayRender, continueRender, cancelRender } from "remotion";
 import { B, F, PAD, Ground, Head, Tick, clamp, ease } from "./brand";
+import { CoverTitle } from "./brand";
 import { Handset } from "./iso";
 import { EndCard, WipeIn } from "./endcard";
 import { profileTimeline, PROFILE_EST, T, type ProfileTL } from "./profileTimeline";
@@ -312,7 +313,7 @@ const hits = (tl: ProfileTL, voiced: boolean): Hit[] => {
     [at[4] + 2, "whoosh", 0.4], ...[0, 1, 2, 3, 4].map((j): Hit => [at[4] + 6 + j * 5, "tick", 0.25]),
     ...[0, 1, 2, 3, 4].flatMap((j): Hit[] => [[at[5 + j], "whoosh", 0.25], [at[5 + j] + 24, "tick", 0.5]]),
     [at[10] + 2, "boom", 0.5], [at[10] + 4, "ding", 0.45],
-    [s - 22, "riser", 0.4], [s + 8, "boom", 0.7], [s + E.url + 6, "pop", 0.4],
+    [s - 22, "riser", 0.4], [s + 8, "boom", 0.7], [s + E.t2 + 22, "pop", 0.4],
   ];
   return voiced ? list.map(([a, n, v]): Hit => [a, n, v * 0.8]) : list;
 };
@@ -358,3 +359,12 @@ export const Profile: React.FC<{ voice?: ProfileVoice }> = ({ voice }) => {
     </TL.Provider>
   );
 };
+
+// ---------- cover ----------
+// The still used as this Reel's cover on Instagram. CoverTitle (brand.tsx) sets the title; the
+// Reel's own picture goes below it, inside y 900 to 1560.
+export const ProfileCover: React.FC = () => (
+  <Ground>
+    <CoverTitle text={"Is your Google\nprofile *half empty?*"} />
+  </Ground>
+);

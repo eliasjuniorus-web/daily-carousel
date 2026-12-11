@@ -5,6 +5,7 @@ import React from "react";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring, Easing } from "remotion";
 import { B, F, PAD, Ground, Head, Tick, clamp, ease } from "./brand";
+import { CoverTitle } from "./brand";
 import { EndCard, WipeIn } from "./endcard";
 import { reviewTimeline, REVIEW_EST, T, FLASH, type ReviewTL } from "./reviewTimeline";
 import { REVIEW_VOICES, type ReviewVoice } from "./reviewVo";
@@ -240,7 +241,7 @@ const hits = (tl: ReviewTL, voiced: boolean): Hit[] => {
     [at[6] - 2 + Math.round(d[6] * 0.6), "whoosh", 0.4],
     [at[7] - 2, "boom", 0.4], [at[8] - 2, "boom", 0.4],
     ...[0, 1, 2].map((k): Hit => [at[8] + d[8] + 4 + 16 + k * 6, "tick", 0.5]),
-    [s - 22, "riser", 0.4], [s + 8, "boom", 0.7], [s + E.url + 6, "pop", 0.4],
+    [s - 22, "riser", 0.4], [s + 8, "boom", 0.7], [s + E.t2 + 22, "pop", 0.4],
   ];
   return voiced ? list.map(([a, n, v]): Hit => [a, n, v * 0.8]) : list;
 };
@@ -285,3 +286,12 @@ export const Review: React.FC<{ voice?: ReviewVoice }> = ({ voice }) => {
     </TL.Provider>
   );
 };
+
+// ---------- cover ----------
+// The still used as this Reel's cover on Instagram. CoverTitle (brand.tsx) sets the title; the
+// Reel's own picture goes below it, inside y 900 to 1560.
+export const ReviewCover: React.FC = () => (
+  <Ground>
+    <CoverTitle text={"How to ask\nfor a *review.*"} />
+  </Ground>
+);

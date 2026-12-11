@@ -4,6 +4,7 @@ import React from "react";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring, Easing } from "remotion";
 import { B, F, PAD, Ground, Head, Tick, clamp, ease } from "./brand";
+import { CoverTitle } from "./brand";
 import { Box, Bill, Tag, project, Handset, Envelope, PinIcon, qpt, qpath, along, polyPath, type Pt, type View } from "./iso";
 import { EndCard, WipeIn } from "./endcard";
 import { contactTimeline, CONTACT_EST, T, type ContactTL } from "./contactTimeline";
@@ -323,7 +324,7 @@ const hits = (tl: ContactTL, voiced: boolean): Hit[] => {
     [at[8] + Math.round(d[8] * 0.7), "whoosh", 0.2], [at[9] + d[9] - 6, "pop", 0.45], [at[9] + d[9] - 2, "tick", 0.5],
     [at[10] - 10, "whoosh", 0.3], [at[10] + 8, "boom", 0.5], [at[10] + 8, "tap", 0.55], [rivalUp, "pop", 0.4], [rivalUp + 20, "ding", 0.2],
     [at[11] - 8, "whoosh", 0.35], ...[0, 1, 2].map((i): Hit => [at[11] + 12 + i * 6, "pop", 0.4]), [at[11] + 32, "ding", 0.4],
-    [s - 22, "riser", 0.4], [s + 8, "boom", 0.7], [s + E.url + 6, "pop", 0.4],
+    [s - 22, "riser", 0.4], [s + 8, "boom", 0.7], [s + E.t2 + 22, "pop", 0.4],
   ];
   return voiced ? list.map(([a, n, v]): Hit => [a, n, v * 0.8]) : list;
 };
@@ -370,3 +371,12 @@ export const Contact: React.FC<{ voice?: ContactVoice }> = ({ voice }) => {
     </TL.Provider>
   );
 };
+
+// ---------- cover ----------
+// The still used as this Reel's cover on Instagram. CoverTitle (brand.tsx) sets the title; the
+// Reel's own picture goes below it, inside y 900 to 1560.
+export const ContactCover: React.FC = () => (
+  <Ground>
+    <CoverTitle text={"Can customers\n*reach you?*"} />
+  </Ground>
+);

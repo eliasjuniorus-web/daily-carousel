@@ -4,6 +4,7 @@ import React from "react";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, interpolate, Easing } from "remotion";
 import { B, F, PAD, Ground, Head, Flip, Tick, clamp, ease, useSpring, shake, Tone } from "./brand";
+import { CoverTitle } from "./brand";
 import { hoursTimeline, HoursTL, HOURS_EST, T, Enter } from "./hoursTimeline";
 import { HOURS_VOICES, HoursVoice } from "./hoursVo";
 
@@ -539,3 +540,12 @@ export const Hours: React.FC<{ voice?: HoursVoice }> = ({ voice }) => {
     </TL.Provider>
   );
 };
+
+// ---------- cover ----------
+// The still used as this Reel's cover on Instagram. CoverTitle (brand.tsx) sets the title; the
+// Reel's own picture goes below it, inside y 900 to 1560.
+export const HoursCover: React.FC = () => (
+  <Ground>
+    <CoverTitle text={"Do your hours\n*match?*"} />
+  </Ground>
+);

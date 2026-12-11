@@ -1,14 +1,14 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
 import { Reel, REEL_DURATION } from "./Reel";
 import { Reel2, REEL2_DURATION, timeline } from "./Reel2";
-import { Hours, hoursDuration } from "./Hours";
+import { Hours, hoursDuration, HoursCover } from "./Hours";
 import { Sampler, SAMPLER_DURATION } from "./Sampler";
-import { Contact, contactDuration } from "./Contact";
-import { Stranger, strangerDuration } from "./Stranger";
-import { Form, formDuration } from "./Form";
-import { Profile, profileDuration } from "./Profile";
-import { Review, reviewDuration } from "./Review";
+import { Contact, contactDuration, ContactCover } from "./Contact";
+import { Stranger, strangerDuration, StrangerCover } from "./Stranger";
+import { Form, formDuration, FormCover } from "./Form";
+import { Profile, profileDuration, ProfileCover } from "./Profile";
+import { Review, reviewDuration, ReviewCover } from "./Review";
 
 const V = { fps: 30, width: 1080, height: 1920 } as const;
 
@@ -38,6 +38,12 @@ export const Root: React.FC = () => (
     <Composition id="CheckReviews" component={Review} durationInFrames={reviewDuration()} {...V} />
     <Composition id="CheckReviewsHolden" component={Review} durationInFrames={reviewDuration("holden")}
       defaultProps={{ voice: "holden" as const }} {...V} />
+    <Still id="CoverHours" component={HoursCover} width={1080} height={1920} />
+    <Still id="CoverContact" component={ContactCover} width={1080} height={1920} />
+    <Still id="CoverStranger" component={StrangerCover} width={1080} height={1920} />
+    <Still id="CoverForm" component={FormCover} width={1080} height={1920} />
+    <Still id="CoverProfile" component={ProfileCover} width={1080} height={1920} />
+    <Still id="CoverReviews" component={ReviewCover} width={1080} height={1920} />
     <Composition id="StyleSampler" component={Sampler} durationInFrames={SAMPLER_DURATION} {...V} />
   </>
 );
