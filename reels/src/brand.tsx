@@ -63,7 +63,8 @@ const TONES: Record<Tone, { bg: string; minor: string; major: string; glow: stri
 };
 
 // Navy ground with a faint blueprint grid that drifts, a slow brass glow and film grain.
-export const Ground: React.FC<{ tone?: Tone; children?: React.ReactNode }> = ({ tone = "navy", children }) => {
+// grid={false} drops the grid, for styles that are not drawings (paper cut-out).
+export const Ground: React.FC<{ tone?: Tone; grid?: boolean; children?: React.ReactNode }> = ({ tone = "navy", grid = true, children }) => {
   const frame = useCurrentFrame();
   const t = TONES[tone];
   const o = frame * 0.35;
@@ -71,14 +72,14 @@ export const Ground: React.FC<{ tone?: Tone; children?: React.ReactNode }> = ({ 
   return (
     <AbsoluteFill style={{ backgroundColor: t.bg, overflow: "hidden", fontVariantNumeric: "lining-nums" }}>
       <AbsoluteFill style={{ background: `radial-gradient(700px 700px at ${gx}px ${gy}px, ${t.glow}, transparent 70%)` }} />
-      <AbsoluteFill style={{
+      {grid && <AbsoluteFill style={{
         backgroundImage: [
           `linear-gradient(${t.major} 1px, transparent 1px)`, `linear-gradient(90deg, ${t.major} 1px, transparent 1px)`,
           `linear-gradient(${t.minor} 1px, transparent 1px)`, `linear-gradient(90deg, ${t.minor} 1px, transparent 1px)`,
         ].join(","),
         backgroundSize: "270px 270px, 270px 270px, 54px 54px, 54px 54px",
         backgroundPosition: `${-o}px ${-o * 0.6}px`,
-      }} />
+      }} />}
       {tone === "navy" && <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 70% at 50% 50%, transparent 55%, rgba(5,10,18,0.55) 100%)" }} />}
       <style>{"* { font-variant-numeric: lining-nums !important; }"}</style>
       {children}

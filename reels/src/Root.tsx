@@ -6,6 +6,7 @@ import { Hours, hoursDuration } from "./Hours";
 import { Sampler, SAMPLER_DURATION } from "./Sampler";
 import { Contact, contactDuration } from "./Contact";
 import { Stranger, strangerDuration } from "./Stranger";
+import { Form, formDuration } from "./Form";
 
 const V = { fps: 30, width: 1080, height: 1920 } as const;
 
@@ -25,6 +26,9 @@ export const Root: React.FC = () => (
       defaultProps={{ voice: "holden" as const }} {...V} />
     <Composition id="CheckStranger" component={Stranger} durationInFrames={strangerDuration()} {...V} />
     <Composition id="CheckStrangerHolden" component={Stranger} durationInFrames={strangerDuration("holden")}
+      defaultProps={{ voice: "holden" as const }} {...V} />
+    <Composition id="CheckForm" component={Form} durationInFrames={formDuration()} {...V} />
+    <Composition id="CheckFormHolden" component={Form} durationInFrames={formDuration("holden")}
       defaultProps={{ voice: "holden" as const }} {...V} />
     <Composition id="StyleSampler" component={Sampler} durationInFrames={SAMPLER_DURATION} {...V} />
   </>

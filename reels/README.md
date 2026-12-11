@@ -27,6 +27,11 @@ Nothing in this folder is used by the daily carousel run.
   Words and timing in `src/strangerTimeline.ts`; `CheckStrangerHolden` fits each beat to Holden's lines
   (`src/strangerVo.ts`, `public/vo/stranger-holden/`). Finished file: `out/check-stranger-holden.mp4`,
   rebuilt with `npm run render:stranger`. Post notes: `posts/check-stranger.md`.
+- `CheckForm` (`src/Form.tsx`): Reel 4, "Your form has too many boxes", in the paper cut-out style: a
+  contact form made of torn paper, moved on twos like stop motion. Boxes are counted on a tag, scissors cut
+  the extras and the short form folds into a paper plane. Words and timing in `src/formTimeline.ts`;
+  `CheckFormHolden` fits each beat to Holden's lines (`src/formVo.ts`, `public/vo/form-holden/`). Finished
+  file: `out/check-form-holden.mp4`, rebuilt with `npm run render:form`. Post notes: `posts/check-form.md`.
 - `StyleSampler` (`src/Sampler.tsx`): a 25-second test, not for posting. It says one line, "Can customers
   reach you?", in five motion styles (kinetic type, blueprint line drawing, isometric 3D, particles,
   paper cut-out), then asks which style to use. It has music but no voice. Build it with `npm run render:sampler`.
