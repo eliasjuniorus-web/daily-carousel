@@ -15,5 +15,7 @@ export const Root: React.FC = () => (
     <Composition id="PhoneChecksVoiceReid" component={Reel2} durationInFrames={timeline("reid").total}
       defaultProps={{ voice: "reid" as const }} {...V} />
     <Composition id="CheckHours" component={Hours} durationInFrames={hoursDuration()} {...V} />
+    <Composition id="CheckHoursHolden" component={Hours} durationInFrames={hoursDuration("holden")}
+      defaultProps={{ voice: "holden" as const }} {...V} />
   </>
 );

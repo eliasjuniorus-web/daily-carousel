@@ -13,7 +13,9 @@ Nothing in this folder is used by the daily carousel run.
 - `PhoneChecks` (`src/Reel.tsx`): the first, simpler version.
 - `CheckHours` (`src/Hours.tsx`): "Do your hours match?", the first Reel in the new navy and
   Baskerville look and the first of the "Check yours" series planned in `SERIES.md`. The words and
-  timing are in `src/hoursTimeline.ts`. Until a voice is recorded it uses estimated line lengths.
+  timing are in `src/hoursTimeline.ts`; `CheckHoursHolden` stretches each scene to Holden's measured lines
+  (`src/hoursVo.ts`, `public/vo/hours-holden/`). Finished file: `out/check-hours-holden.mp4`, rebuilt with
+  `npm run render:hours`. Cover, caption and posting notes: `posts/check-hours.md`.
 - `src/brand.tsx`: the shared look (colours, fonts, the navy blueprint ground, kinetic headlines,
   ticks). New Reels should build on it.
 

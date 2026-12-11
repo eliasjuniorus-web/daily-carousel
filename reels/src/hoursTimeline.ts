@@ -32,7 +32,7 @@ export type Scene = { name: string; start: number; dur: number; enter: Enter; ex
 
 export const hoursTimeline = (d: number[]) => {
   const A = { w0: 4, c1: 0, c2: 0, q: 0, dur: 0 };
-  A.c1 = A.w0 + d[0] + 2; A.c2 = A.c1 + d[1] + 2; A.q = A.c2 + d[2] + 4; A.dur = A.q + d[3] + 14;
+  A.c1 = A.w0 + d[0] + 4; A.c2 = A.c1 + d[1] + 4; A.q = A.c2 + d[2] + 4; A.dur = A.q + d[3] + 14;
   const Bc = { l4: 12, l5: 0, l6: 0, dur: 0 };
   Bc.l5 = Bc.l4 + d[4] + 6; Bc.l6 = Bc.l5 + d[5] + 6; Bc.dur = Bc.l6 + d[6] + 18;
   const C = { l7: 10, l8: 0, dur: 0 };
@@ -72,7 +72,9 @@ export const hoursBright = (tl: HoursTL) =>
 
 // @ts-ignore: only when run directly with node
 if (typeof process !== "undefined" && process.argv?.[1]?.endsWith("hoursTimeline.ts")) {
-  const tl = hoursTimeline(HOURS_EST);
+  // node --experimental-strip-types src/hoursTimeline.ts [bright] [comma-separated line lengths]
+  const lens = process.argv[3] ? process.argv[3].split(",").map(Number) : HOURS_EST;
+  const tl = hoursTimeline(lens);
   if (process.argv[2] === "bright") console.log(hoursBright(tl));
   else console.log(JSON.stringify({ total: tl.total, scenes: tl.scenes, A: tl.A, B: tl.B, C: tl.C, D: tl.D, E: tl.E, F: tl.F }));
 }

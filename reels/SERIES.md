@@ -30,7 +30,7 @@ can check today, on made-up demo screens, then ends with "Send me a message. I'l
 
 | # | Reel | Hook | The visual idea | Status |
 |---|------|------|-----------------|--------|
-| 1 | Do your hours match? (`CheckHours`) | "Your website. Google. Facebook. Do your hours match?" | Three listings disagree, brass lines and ≠ marks connect them; a clock rolls to 5:30 and a CLOSED sign swings on the door; a 3x3 checklist ticks off hours, phone and address; changing one card updates the others. | Storyboard ready |
+| 1 | Do your hours match? (`CheckHours`) | "Your website. Google. Facebook. Do your hours match?" | Three listings disagree, brass lines and ≠ marks connect them; a clock rolls to 5:30 and a CLOSED sign swings on the door; a 3x3 checklist ticks off hours, phone and address; changing one card updates the others. | Finished: `out/check-hours-holden.mp4`, post notes in `posts/check-hours.md` |
 | 2 | Is your contact page losing calls? | "Someone wants to call you. Can they?" | The phone from the first Reel: tap the number, the call sheet slides up; a form with too many boxes; the map and hours. | Idea |
 | 3 | What a stranger sees first | "Open your home page like a stranger would." | A demo home page seen through a stranger's eyes; what they must see lights up: what you do, where, one button. | Idea |
 | 4 | Your form has too many boxes | "Count the boxes on your contact form." | Form fields fold away one by one while a counter drops; the short form sends. | Idea |
