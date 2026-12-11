@@ -16,6 +16,9 @@ Nothing in this folder is used by the daily carousel run.
   timing are in `src/hoursTimeline.ts`; `CheckHoursHolden` stretches each scene to Holden's measured lines
   (`src/hoursVo.ts`, `public/vo/hours-holden/`). Finished file: `out/check-hours-holden.mp4`, rebuilt with
   `npm run render:hours`. Cover, caption and posting notes: `posts/check-hours.md`.
+- `StyleSampler` (`src/Sampler.tsx`): a 25-second test, not for posting. It says one line, "Can customers
+  reach you?", in five motion styles (kinetic type, blueprint line drawing, isometric 3D, particles,
+  paper cut-out), then asks which style to use. It has music but no voice. Build it with `npm run render:sampler`.
 - `src/brand.tsx`: the shared look (colours, fonts, the navy blueprint ground, kinetic headlines,
   ticks). New Reels should build on it.
 

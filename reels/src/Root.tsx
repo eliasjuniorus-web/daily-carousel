@@ -3,6 +3,7 @@ import { Composition } from "remotion";
 import { Reel, REEL_DURATION } from "./Reel";
 import { Reel2, REEL2_DURATION, timeline } from "./Reel2";
 import { Hours, hoursDuration } from "./Hours";
+import { Sampler, SAMPLER_DURATION } from "./Sampler";
 
 const V = { fps: 30, width: 1080, height: 1920 } as const;
 
@@ -17,5 +18,6 @@ export const Root: React.FC = () => (
     <Composition id="CheckHours" component={Hours} durationInFrames={hoursDuration()} {...V} />
     <Composition id="CheckHoursHolden" component={Hours} durationInFrames={hoursDuration("holden")}
       defaultProps={{ voice: "holden" as const }} {...V} />
+    <Composition id="StyleSampler" component={Sampler} durationInFrames={SAMPLER_DURATION} {...V} />
   </>
 );
