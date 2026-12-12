@@ -10,7 +10,7 @@ export type EndCues = { t1: number; t2: number; t3: number; url: number };
 
 export const EndCard: React.FC<{ head: string; c: EndCues; size?: number }> = ({ head, c, size = 124 }) => {
   const f = useCurrentFrame();
-  const m = useSpring(8, { damping: 11, stiffness: 160 });
+  const m = useSpring(2, { damping: 11, stiffness: 160 }); // the mark lands as the wipe uncovers it, so no frame is bare
   const rise = (a: number): React.CSSProperties => ({ display: "block", opacity: ease(f, a, a + 10), transform: `translateY(${(1 - ease(f, a, a + 14)) * 24}px)` });
   const u = c.t2 + 16; // the web address follows the two lines in
   const under = ease(f, u + 6, u + 24), draw = ease(f, u - 4, u + 28), sq = ease(f, u + 24, u + 32);

@@ -27,16 +27,18 @@ export const FORM_EST = [66, 18, 18, 18, 22, 22, 40, 56, 56, 20, 36, 30, 50, 34,
 export const T = 12; // frames the wipe into the end card lasts
 export const END_FROM = 14; // first end-card line
 
-// Room after each line before the next starts: quick for the count, long for the scissors and
-// the paper plane.
-const GAP = [10, 4, 4, 4, 4, 4, 14, 10, 14, 12, 16, 16, 24, 40];
+// Room after each line before the next starts: quick for the count, and a long quiet after
+// "Count yours today." for the click on Send, the fold, the paper plane and "Sent".
+const GAP = [10, 4, 4, 4, 4, 4, 12, 10, 10, 10, 12, 12, 14, 72];
 
 export const formTimeline = (d: number[]) => {
   const at: number[] = [];
   let t = 6;
   for (let i = 0; i < GAP.length; i++) { at.push(t); t += d[i] + GAP[i]; }
   const worldDur = t;
-  const E = { t1: 16, t2: 0, t3: 0, url: 0, dur: 0 };
+  // The end card's first line starts just before the wipe (T frames) has crossed the frame, so the
+  // card is not left as an empty ground: its first word is rising as the wipe ends.
+  const E = { t1: 10, t2: 0, t3: 0, url: 0, dur: 0 };
   E.t2 = E.t1 + d[END_FROM] + 6; E.t3 = E.t2 + d[END_FROM + 1] + 4; E.url = E.t3 + d[END_FROM + 2] + 2; E.dur = E.url + 62;
   const endStart = worldDur - T;
   const vo: [number, number][] = [
