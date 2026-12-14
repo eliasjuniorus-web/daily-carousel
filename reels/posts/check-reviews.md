@@ -1,7 +1,7 @@
 # Post: "Asking for reviews without the awkward part"
 
-- Video: `out/check-reviews-holden.mp4` (25.1 s, 1080x1920, -14 LUFS). Rebuild with `npm run render:reviews`.
-- Cover: `out/check-reviews-cover.jpg` ("Ask right after the job.").
+- Video: `out/check-reviews-holden.mp4` (27.0 s, 1080x1920, -14 LUFS). Rebuild with `npm run render:reviews`.
+- Cover: `out/check-reviews-cover.jpg` ("How to ask for a review." over the example text message). Rebuild all covers with `npm run covers`.
 - Style: kinetic type (Reel 6 of the "Check yours" series).
 - Turn on Instagram's AI label: the voice is AI (Holden, Higgsfield Seed Audio 1.5).
 - The text message on screen is made up: "Example Co." and "Sam" are not real, and the review link is a

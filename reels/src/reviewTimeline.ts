@@ -23,8 +23,10 @@ export const T = 12; // frames the wipe into the end card lasts
 export const END_FROM = 9; // first end-card line
 export const FLASH = 14; // frames a full-screen word holds before its scene
 
-// Room after each line before the next starts: the stacked hook, the typing, the recap list.
-const GAP = [24, 14, 20, 12, 20, 18, 14, 4, 72];
+// Room after each line before the next starts. The long ones are there so a picture can finish and
+// then hold long enough to read: the stacked hook (0), the timeline (1), "Sent" (4), the grid of nine
+// (5), the crossed-out gift (6) and the recap list (8).
+const GAP = [40, 25, 20, 12, 24, 30, 16, 4, 88];
 
 export type Tone = "navy" | "brass";
 export const reviewTimeline = (d: number[]) => {
@@ -32,7 +34,8 @@ export const reviewTimeline = (d: number[]) => {
   let t = 6;
   for (let i = 0; i < GAP.length; i++) { at.push(t); t += d[i] + GAP[i]; }
   const worldDur = t;
-  const E = { t1: 16, t2: 0, t3: 0, url: 0, dur: 0 };
+  // t1: the question starts as the wipe (T frames) finishes, so the card is not left empty
+  const E = { t1: T, t2: 0, t3: 0, url: 0, dur: 0 };
   E.t2 = E.t1 + d[END_FROM] + 6; E.t3 = E.t2 + d[END_FROM + 1] + 4; E.url = E.t3 + d[END_FROM + 2] + 2; E.dur = E.url + 62;
   const endStart = worldDur - T;
   const vo: [number, number][] = [
@@ -44,7 +47,7 @@ export const reviewTimeline = (d: number[]) => {
     [0, "ask", "navy"],
     [at[0] + Math.round(d[0] * 0.24), "right", "brass"],
     [at[0] + Math.round(d[0] * 0.56), "job", "navy"],
-    [at[0] + d[0] + 2, "stack", "navy"],
+    [at[0] + d[0] - 3, "stack", "navy"], // on the last word, so the whole hook line can hold a second
     [at[1] - 2, "fresh", "navy"],
     [at[2] - 2, "one", "brass"],
     [at[2] + FLASH, "bubble", "navy"],
