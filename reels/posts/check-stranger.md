@@ -1,7 +1,7 @@
 # Post: "What a stranger sees first"
 
-- Video: `out/check-stranger-holden.mp4` (29.2 s, 1080x1920, -14 LUFS). Rebuild with `npm run render:stranger`.
-- Cover: `out/check-stranger-cover.jpg` ("What can you see?").
+- Video: `out/check-stranger-holden.mp4` (29.6 s, 1080x1920, -14 LUFS). Rebuild with `npm run render:stranger`.
+- Cover: `out/check-stranger-cover.jpg` ("What does a stranger see?" over the phone with the three things ticked 01 to 03). Rebuild all covers with `npm run covers`.
 - Style: blueprint (Reel 3 of the "Check yours" series).
 - Turn on Instagram's AI label: the voice is AI (Holden, Higgsfield Seed Audio 1.5).
 - The business on screen, "Example Roofing", is made up.
