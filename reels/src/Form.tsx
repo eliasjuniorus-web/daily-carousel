@@ -55,7 +55,7 @@ const SX = 60, SW = 960, SY = 578, HEAD = 144; // the sheet and its header
 const FX = 100, FW = 880, FH = 104; // a field strip
 const Y0 = SY + HEAD, SLOT = 112, MSG_H = 144;
 const slotY = (i: number) => Y0 + i * SLOT;
-const SEND_W = 270, SEND_H = 72, SEND_GAP = 8, FOOT = 26;
+const SEND_W = 270, SEND_H = 72, SEND_GAP = 8, FOOT = 20;
 const FIELD = "#E6EBF1", LINE = "#77859A";
 const CLOSE = { x: SX + SW - 58, y: SY + 56, r: 33 }; // the close button in the sheet's corner
 const TAG = { x: 590, y: 563, w: 322, h: 140 }; // the tag that counts the boxes
@@ -63,13 +63,17 @@ const CARD = { x: 150, y: 1186, w: 720, h: 236 }; // "For the first call"
 const PX = FX + FW - 150; // where the pointer rests on a box
 const restY = (i: number) => slotY(i) + 62;
 const LATER = ["Address", "Company", "How did you hear about us?"];
+// Where the three cut strips lie until the first call: a loose pile under the short form, each at
+// its own small angle. At this size their labels are still just over 30 px.
+const PILE = [{ cx: 500, y: 1246, r: -2.2 }, { cx: 458, y: 1322, r: 1.8 }, { cx: 492, y: 1402, r: -1.0 }];
+const PILE_S = 0.9;
 
 // The plan, in frames. The picture and the sound both read it, so a hit moves with its event.
 const plan = (tl: FormTL) => {
   const { at, d } = tl;
   const A = at[7]; // "Every extra box is one more reason to leave."
   const G = at[13] + d[13]; // the quiet after "Count yours today."
-  const cutAt = (k: number) => at[8] + 6 + k * 18; // scissors pass k starts
+  const cutAt = (k: number) => at[8] + 6 + k * 18; // scissors pass k starts; they cut from the bottom box up
   // the visitor's beats are written for the recorded line (101 frames to the next caption) and
   // squeeze to fit a shorter one
   const span = Math.min(1, (at[8] - 2 - A) / 101), v = (x: number) => A + Math.round(x * span);
@@ -80,7 +84,8 @@ const plan = (tl: FormTL) => {
     // the visitor: fills in two boxes, slows on the third, looks at the rest, closes the page
     A, emailAt: v(12), phoneAt: v(24), typeAt: [v(4), v(16), v(28)], waverAt: v(30), lookAt: (k: number) => v(44 + k * 6),
     backAt: v(62), closeAt: v(72), dimAt: v(76), litAt: at[8] - 2,
-    cutAt, fallAt: (k: number) => cutAt(k) + 10, collapse: cutAt(2) + 12,
+    cutAt, fallAt: (k: number) => cutAt(k) + 10, landAt: (k: number) => cutAt(k) + 16, // cut, dropped, down on the pile
+    tuckAt: (j: number) => at[12] + 12 + j * 4, // strip j is filed on the card
     slideAt: at[10] + 4, mergeAt: at[10] + 10, msgAt: at[11] + 4,
     pulses: [at[13] + 4, at[13] + 16, at[13] + 28], // "Count yours today.": the tag beats three times
     G, clickAt: G + 4, liftAt: G + 8, foldAt: G + 12, flyAt: G + 16, sentAt: G + 22, flyLen: 24,
@@ -161,7 +166,8 @@ const Board: React.FC = () => {
 
   // the Send button moves up as boxes go and down when one is added; the sheet follows it
   const sendKeys: [number, number, number][] = [
-    [P.collapse, P.collapse + 6, slotY(3) + SEND_GAP],
+    // one pose after a strip comes loose the button hops up into its place, and the strip is already below it
+    ...[0, 1, 2].map((k): [number, number, number] => [P.fallAt(k), P.fallAt(k) + 2, slotY(5 - k) + SEND_GAP]),
     [P.msgAt - 2, P.msgAt, slotY(2) + MSG_H + 10 + SEND_GAP],
   ];
   let sendY = slotY(6) + SEND_GAP;
@@ -189,10 +195,9 @@ const Board: React.FC = () => {
   const closeHot = q >= P.closeAt - 4 && q < P.litAt + 2, closeDown = q >= P.closeAt && q < P.litAt + 2;
 
   // the boxes
-  const fall = (k: number) => { const t = q - P.fallAt(k); const sg = k % 2 ? -1 : 1; return t < 0 ? { dy: 0, dx: 0, r: 0 } : { dy: 1.6 * t * t + 6 * t, dx: sg * 4 * t, r: sg * 2.4 * t }; };
   const tickP = (a: number) => (q < a ? 0 : q < a + 2 ? 1.25 : 1);
   const phoneY = lerp(slotY(2), slotY(1), c01((q - P.slideAt) / 6));
-  type FS = { key: string; label: string; y: number; dx?: number; r?: number; s: number; on: boolean; select?: boolean; tall?: boolean; hi?: boolean; tick?: number; ink?: number; seed: number };
+  type FS = { key: string; label: string; y: number; s: number; on: boolean; select?: boolean; tall?: boolean; hi?: boolean; tick?: number; ink?: number; seed: number };
   const fields: FS[] = [
     { key: "name", label: "Name", y: slotY(0), s: slap(q, at[1]), on: true, hi: q >= at[9], tick: tickP(at[9] + 6), ink: 260 * inkP(0), seed: 11 },
     { key: "email", label: "Email", y: slotY(1), s: slap(q, at[2]), on: q < P.mergeAt, ink: 380 * inkP(1), seed: 15 },
@@ -200,22 +205,41 @@ const Board: React.FC = () => {
     { key: "pe", label: "Phone or email", y: slotY(1), s: slap(q, P.mergeAt), on: q >= P.mergeAt, hi: true, tick: tickP(at[10] + tl.d[10] - 2), seed: 23 },
     { key: "msg", label: "What do you need?", y: slotY(2), s: slap(q, P.msgAt), on: q >= P.msgAt, tall: true, hi: true, tick: tickP(at[11] + tl.d[11] - 2), seed: 27 },
   ];
-  const cut: FS[] = LATER.map((label, k) => {
-    const fl = fall(k);
-    return { key: label, label, y: slotY(3 + k) + fl.dy, dx: fl.dx, r: fl.r, s: slap(q, at[4 + k]), on: fl.dy < 1400, select: k === 2, seed: 31 + k * 4 };
-  });
+  // the three that go are cut from the bottom up, so the sheet gets shorter and nothing has to shift
+  const cut: FS[] = LATER.map((label, j) => ({ key: label, label, y: slotY(3 + j), s: slap(q, at[4 + j]), on: q < P.fallAt(2 - j), select: j === 2, seed: 31 + j * 4 }));
+  // Once cut, a strip drops onto the pile under the form (three poses in the air, left end first so
+  // it never covers the Send button, then a slap as it lands) and lies there, dimmed, while the
+  // three that stay are named. When the card for the first call has slid in behind the pile, each
+  // strip lifts and straightens, folds to its label, and is filed on the card.
+  type Loose = { x: number; y: number; w: number; h: number; rot: number; s: number; lift: number; dim: boolean; fold: boolean; air: boolean };
+  const loose = (j: number): Loose | null => {
+    const F0 = P.fallAt(2 - j), T1 = P.tuckAt(j);
+    if (q < F0 || q >= T1) return null;
+    const pl = PILE[j], t = q - F0;
+    const rx = pl.cx - FW / 2, ry = pl.y - (FH * (1 - PILE_S)) / 2; // at rest on the pile
+    const row = { x: CARD.x + CARD.w / 2, y: CARD.y + 104 + j * 50 }; // the middle of its line on the card
+    if (t < 6) {
+      const e = [0.03, 0.7, 0.92][Math.floor(t / 2)], tilt = [4.5, 3.5, 4][j]; // floor: a timeline with odd starts still gets a pose
+      return { x: lerp(FX, rx, e), y: lerp(slotY(3 + j), ry, e), w: FW, h: FH, rot: pl.r * e - tilt * Math.sin(Math.PI * e), s: lerp(1, PILE_S, e), lift: 2.2, dim: false, fold: false, air: t < 4 };
+    }
+    if (q >= T1 - 2) return { x: lerp(pl.cx, row.x, 0.8) - 390, y: lerp(pl.y + 47, row.y, 0.8) - 29, w: 780, h: 58, rot: -1.4, s: PILE_S, lift: 1.4, dim: false, fold: true, air: true };
+    if (q >= T1 - 4) return { x: rx, y: ry, w: FW, h: FH, rot: lerp(pl.r, -1.4, 0.6), s: 0.95, lift: 2, dim: false, fold: false, air: false };
+    return { x: rx, y: ry, w: FW, h: FH, rot: pl.r, s: PILE_S * (t < 8 ? 1.07 : 1), lift: t < 8 ? 1.2 : 0.5, dim: t >= 8, fold: false, air: false };
+  };
   // the six empty boxes: outlines until each one is named
   const hover = q >= P.hopAt(0) && q < P.homeAt ? Math.min(5, Math.floor((q - P.hopAt(0)) / 8)) : -1;
 
-  // the scissors: three passes, left to right, back, and again
+  // the scissors: three passes from the bottom box up, left to right, back, and again
   const scis = (() => {
-    const a = [0, 1, 2].map(P.cutAt), ys = [0, 1, 2].map((k) => slotY(3 + k) + FH / 2);
+    const a = [0, 1, 2].map(P.cutAt), ys = [0, 1, 2].map((k) => slotY(5 - k) + FH / 2);
     const L = FX - 60, R = FX + FW + 30, ends = [[L, R], [R, L], [L, R]];
     if (q < a[0] - 8 || q > a[2] + 20) return null;
     if (q < a[0]) return { x: lerp(-200, L, c01((q - a[0] + 8) / 8)), y: ys[0], dir: 1, cutting: false };
     for (let k = 0; k < 3; k++) {
       if (q < a[k] + 10) return { x: lerp(ends[k][0], ends[k][1], c01((q - a[k]) / 10)), y: ys[k], dir: k % 2 ? -1 : 1, cutting: true };
-      if (k < 2 && q < a[k + 1]) return { x: ends[k][1], y: lerp(ys[k], ys[k + 1], c01((q - a[k] - 10) / 6)), dir: (k + 1) % 2 ? -1 : 1, cutting: false };
+      // up to the next box in one pose, so the blades are clear of the Send button as it hops up;
+      // on the left they wait a little outside the sheet, off the next label
+      if (k < 2 && q < a[k + 1]) return { x: ends[k][1] - (k === 1 && q >= a[k] + 12 ? 110 : 0), y: lerp(ys[k], ys[k + 1], c01((q - a[k] - 10) / 2)), dir: (k + 1) % 2 ? -1 : 1, cutting: false };
     }
     return { x: lerp(R, 1300, c01((q - a[2] - 10) / 8)), y: ys[2], dir: 1, cutting: false };
   })();
@@ -273,8 +297,8 @@ const Board: React.FC = () => {
   const cardY = q < at[12] + 2 ? 2000 : CARD.y + Math.max(0, (at[12] + 8 - q) * 120);
 
   const box = (fs: FS) => fs.on && fs.s > 0 && (
-    <Paper key={fs.key} x={FX + (fs.dx ?? 0) + wob(q, fs.seed, 1.6)} y={fs.y + wob(q, fs.seed + 1, 1.6)} w={FW} h={fs.tall ? MSG_H : FH} color={FIELD}
-      seed={fs.seed} rot={(fs.r ?? 0) + wob(q, fs.seed + 2, 0.4)} s={fs.s} lift={0.5 + (fs.s - 1) * 4 + (fs.r ? 1.5 : 0)}>
+    <Paper key={fs.key} x={FX + wob(q, fs.seed, 1.6)} y={fs.y + wob(q, fs.seed + 1, 1.6)} w={FW} h={fs.tall ? MSG_H : FH} color={FIELD}
+      seed={fs.seed} rot={wob(q, fs.seed + 2, 0.4)} s={fs.s} lift={0.5 + (fs.s - 1) * 4}>
       <Field label={fs.label} select={fs.select} tall={fs.tall} hi={fs.hi} tick={fs.tick} ink={fs.ink} />
     </Paper>
   );
@@ -302,7 +326,7 @@ const Board: React.FC = () => {
           </Paper>
         </Paper>
         {fields.map(box)}
-        {cut.filter((c) => !c.r).map(box)}
+        {cut.map(box)}
         {q < P.sentAt ? (
           <Paper x={FX + wob(q, 41, 1.4)} y={sendY + (pressed ? 5 : 0)} w={SEND_W} h={SEND_H} color={pressed ? B.brassDk : B.brass} seed={43} rot={wob(q, 42, 0.5)} lift={pressed ? 0.2 : 0.8}>
             <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", font: `800 34px/1 ${F.ui}`, letterSpacing: "0.2em", color: B.navy }}>SEND</div>
@@ -352,6 +376,19 @@ const Board: React.FC = () => {
         </Paper>
       )}
 
+      {/* the cut strips: in the air, on the pile in front of the card, then filed on it */}
+      {[0, 1, 2].map((j) => ({ j, l: loose(j) })).sort((a, b) => Number(a.l?.air ?? false) - Number(b.l?.air ?? false)).map(({ j, l }) => {
+        const label = LATER[j], seed = 31 + j * 4;
+        return l && (
+          <Paper key={label} x={l.x + wob(q, seed, 1.2)} y={l.y + wob(q, seed + 1, 1.2)} w={l.w} h={l.h} color={FIELD} seed={seed} rot={l.rot + wob(q, seed + 2, 0.3)} s={l.s} lift={l.lift}
+            style={l.dim ? { filter: "brightness(0.8) saturate(0.85) drop-shadow(0 5px 5px rgba(0,0,0,0.42))" } : undefined}>
+            {l.fold
+              ? <div style={{ position: "absolute", left: 22, top: 12, whiteSpace: "nowrap", font: `700 34px/1 ${F.ui}`, letterSpacing: "0.08em", textTransform: "uppercase", color: B.ink }}>{label}</div>
+              : <Field label={label} select={j === 2} />}
+          </Paper>
+        );
+      })}
+
       {/* the message: lifted, folded, flown */}
       {q >= P.liftAt && q < P.foldAt && (
         <Paper x={LX - 230} y={LY - 165} w={460} h={330} color={B.white} seed={63} rot={q < P.liftAt + 2 ? -3 : 4} s={q < P.liftAt + 2 ? 0.94 : 1.06} lift={q < P.liftAt + 2 ? 2 : 3.4}>
@@ -384,8 +421,7 @@ const Board: React.FC = () => {
         </>
       )}
 
-      {/* falling strips, the scissors and the pointer go over everything */}
-      {cut.filter((c) => c.r).map(box)}
+      {/* the scissors and the pointer go over everything */}
       {scis?.cutting && (
         <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
           <path d={`M ${scis.dir > 0 ? FX - 10 : FX + FW + 10} ${scis.y} H ${scis.x}`} stroke={B.brassDk} strokeWidth={4} strokeDasharray="12 9" />
@@ -460,7 +496,7 @@ const hits = (tl: FormTL, voiced: boolean): Hit[] => {
     [P.waverAt + 2, "tick", 0.3], ...[0, 1, 2].map((k): Hit => [P.lookAt(k), "tick", 0.3]),
     [P.closeAt, "tap", 0.6], [P.dimAt, "whoosh", 0.35],
     ...[0, 1, 2].flatMap((k): Hit[] => [[P.cutAt(k), "key", 0.4], [P.cutAt(k) + 4, "key", 0.4], [P.cutAt(k) + 8, "key", 0.4], [P.cutAt(k) + 10, "whoosh", 0.22]]),
-    [P.collapse, "pop", 0.35],
+    ...[0, 1, 2].map((k): Hit => [P.landAt(k), "tap", 0.3]), // each strip lands on the pile
     [at[9] + 6, "tick", 0.5],
     [P.slideAt, "whoosh", 0.2], [P.mergeAt, "pop", 0.45], [at[10] + d[10] - 2, "tick", 0.5],
     [P.msgAt, "pop", 0.45], [at[11] + d[11] - 2, "tick", 0.5],
