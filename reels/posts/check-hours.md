@@ -1,7 +1,7 @@
 # Post: "Do your hours match?"
 
-- Video: `out/check-hours-holden.mp4` (28.7 s, 1080x1920, -14 LUFS). Rebuild with `npm run render:hours`.
-- Cover: `out/check-hours-cover.jpg`.
+- Video: `out/check-hours-holden.mp4` (29.9 s, 1080x1920, -14 LUFS). Rebuild with `npm run render:hours`.
+- Cover: `out/check-hours-cover.jpg` ("Do your hours match?" over the three listings, 5pm / 6pm / 4:30pm). Rebuild all covers with `npm run covers`.
 - Turn on Instagram's AI label: the voice is AI (Holden, Higgsfield Seed Audio 1.5).
 - The business on screen, "Example Plumbing", is made up.
 
