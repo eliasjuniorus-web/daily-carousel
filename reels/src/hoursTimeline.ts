@@ -27,30 +27,40 @@ export const HOURS_LINES = [
 export const HOURS_EST = [24, 18, 22, 40, 66, 32, 48, 62, 44, 40, 16, 22, 20, 26, 30, 40, 32, 26];
 
 export const T = 12; // frames a whip or wipe between scenes lasts
-export type Enter = "start" | "whip" | "cut" | "wipe";
+export const HOLD = 38; // frames a finished picture stays still before its scene leaves (over 1.2 s)
+export type Enter = "start" | "whip" | "wipe";
 export type Scene = { name: string; start: number; dur: number; enter: Enter; exit: Enter };
 
 export const hoursTimeline = (d: number[]) => {
+  // Hook: three flash cards cut on the three names, then a hard cut to the question. The first
+  // card is complete on frame 0; the voice starts at w0. The question is settled 12 frames after
+  // q and then holds for HOLD before the whip.
   const A = { w0: 4, c1: 0, c2: 0, q: 0, dur: 0 };
-  A.c1 = A.w0 + d[0] + 4; A.c2 = A.c1 + d[1] + 4; A.q = A.c2 + d[2] + 4; A.dur = A.q + d[3] + 14;
-  const Bc = { l4: 12, l5: 0, l6: 0, dur: 0 };
-  Bc.l5 = Bc.l4 + d[4] + 6; Bc.l6 = Bc.l5 + d[5] + 6; Bc.dur = Bc.l6 + d[6] + 18;
+  A.c1 = A.w0 + d[0] + 4; A.c2 = A.c1 + d[1] + 4; A.q = A.c2 + d[2] + 4; A.dur = A.q + 12 + HOLD + T;
+  // Three listings, one line each; `all` is where the three stand side by side again.
+  const Bc = { l4: 12, l5: 0, l6: 0, all: 0, dur: 0 };
+  Bc.l5 = Bc.l4 + d[4] + 6; Bc.l6 = Bc.l5 + d[5] + 6; Bc.all = Bc.l6 + d[6] - 16; Bc.dur = Bc.l6 + d[6] + 22;
+  // The locked door: the headline is in 22 frames after l8, then holds for HOLD.
   const C = { l7: 10, l8: 0, dur: 0 };
-  C.l8 = C.l7 + d[7] + 4; C.dur = C.l8 + d[8] + 26;
+  C.l8 = C.l7 + d[7] + 4; C.dur = C.l8 + 22 + HOLD + T;
   const D = { l9: 10, r0: 0, r1: 0, r2: 0, dur: 0 };
-  D.r0 = D.l9 + d[9] + 6; D.r1 = D.r0 + d[10] + 6; D.r2 = D.r1 + d[11] + 6; D.dur = D.r2 + d[12] + 36;
-  const E = { l13: 8, l14: 0, dur: 0 };
-  E.l14 = E.l13 + d[13] + 6; E.dur = E.l14 + d[14] + 30;
-  const Fe = { t15: 16, t16: 0, t17: 0, url: 0, dur: 0 };
-  Fe.t16 = Fe.t15 + d[15] + 6; Fe.t17 = Fe.t16 + d[16] + 4; Fe.url = Fe.t17 + d[17] + 2; Fe.dur = Fe.url + 62;
+  D.r0 = D.l9 + d[9] + 6; D.r1 = D.r0 + d[10] + 6; D.r2 = D.r1 + d[11] + 6; D.dur = D.r2 + d[12] + 34;
+  // Change one, change them all: the website listing is tapped on "Change one.", Google and then
+  // Facebook on "Change them all."; `done` is the first of the three ticks, which are all in 12
+  // frames later and then hold for HOLD before the wipe.
+  const E = { l13: 14, l14: 0, tapW: 0, tapG: 0, tapF: 0, done: 0, dur: 0 };
+  E.l14 = E.l13 + d[13] + 6; E.tapW = E.l13 + 8; E.tapG = E.l14 + 2; E.tapF = E.tapG + 11; E.done = E.tapF + 15;
+  E.dur = E.done + 12 + HOLD + T;
+  const Fe = { t15: 8, t16: 0, t17: 0, url: 0, dur: 0 }; // the question starts as the wipe uncovers it
+  Fe.t16 = Fe.t15 + d[15] + 6; Fe.t17 = Fe.t16 + d[16] + 4; Fe.url = Fe.t17 + d[17] + 2; Fe.dur = Fe.url + 50;
 
-  const sA = 0, sB = sA + A.dur - T, sC = sB + Bc.dur - T, sD = sC + C.dur - T, sE = sD + D.dur, sF = sE + E.dur - T;
+  const sA = 0, sB = sA + A.dur - T, sC = sB + Bc.dur - T, sD = sC + C.dur - T, sE = sD + D.dur - T, sF = sE + E.dur - T;
   const scenes: Scene[] = [
     { name: "Hook", start: sA, dur: A.dur, enter: "start", exit: "whip" },
     { name: "Mismatch", start: sB, dur: Bc.dur, enter: "whip", exit: "whip" },
     { name: "Locked door", start: sC, dur: C.dur, enter: "whip", exit: "whip" },
-    { name: "Checklist", start: sD, dur: D.dur, enter: "whip", exit: "cut" },
-    { name: "Change all", start: sE, dur: E.dur, enter: "cut", exit: "wipe" },
+    { name: "Checklist", start: sD, dur: D.dur, enter: "whip", exit: "whip" },
+    { name: "Change all", start: sE, dur: E.dur, enter: "whip", exit: "wipe" },
     { name: "End", start: sF, dur: Fe.dur, enter: "wipe", exit: "start" },
   ];
   const vo: [number, number][] = [
@@ -65,10 +75,11 @@ export const hoursTimeline = (d: number[]) => {
 };
 export type HoursTL = ReturnType<typeof hoursTimeline>;
 
-// Frames that are meant to be bright (the white "Google." card and the flash on each hard cut),
-// for master.sh's EXPECT_BRIGHT.
-export const hoursBright = (tl: HoursTL) =>
-  [[tl.A.c1, tl.A.c2 + 4], [tl.A.q, tl.A.q + 4], [tl.scenes[4].start, tl.scenes[4].start + 4]].map(([a, b]) => `${a}-${b}`).join(",");
+// Frames that are meant to be bright, for master.sh's EXPECT_BRIGHT: the white "Google." card and
+// the brass "Facebook." card of the hook. The hard cuts into them (c1), between them (c2) and back
+// to navy (q) are the only sudden brightness changes; every other scene change is a whip or a wipe
+// between navy scenes.
+export const hoursBright = (tl: HoursTL) => `${tl.A.c1}-${tl.A.q - 1}`;
 
 // @ts-ignore: only when run directly with node
 if (typeof process !== "undefined" && process.argv?.[1]?.endsWith("hoursTimeline.ts")) {
@@ -76,5 +87,5 @@ if (typeof process !== "undefined" && process.argv?.[1]?.endsWith("hoursTimeline
   const lens = process.argv[3] ? process.argv[3].split(",").map(Number) : HOURS_EST;
   const tl = hoursTimeline(lens);
   if (process.argv[2] === "bright") console.log(hoursBright(tl));
-  else console.log(JSON.stringify({ total: tl.total, scenes: tl.scenes, A: tl.A, B: tl.B, C: tl.C, D: tl.D, E: tl.E, F: tl.F }));
+  else console.log(JSON.stringify({ total: tl.total, scenes: tl.scenes, A: tl.A, B: tl.B, C: tl.C, D: tl.D, E: tl.E, F: tl.F, vo: tl.vo }));
 }

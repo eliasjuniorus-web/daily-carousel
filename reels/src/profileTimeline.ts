@@ -24,15 +24,17 @@ export const PROFILE_EST = [56, 60, 40, 50, 38, 36, 24, 32, 28, 48, 36, 40, 32, 
 export const T = 12; // frames the wipe into the end card lasts
 export const END_FROM = 11; // first end-card line
 
-// Room after each line before the next starts: the card forming, the typing, the scan, the fills.
-const GAP = [16, 10, 12, 16, 14, 12, 10, 10, 10, 16, 40];
+// Room after each line before the next starts: the card, the typing, the scan, the fills. "Look at
+// what shows up." and the list items get a beat longer to be read; the hold on the finished card is shorter.
+const GAP = [16, 10, 18, 16, 14, 12, 12, 12, 12, 16, 32];
 
 export const profileTimeline = (d: number[]) => {
   const at: number[] = [];
   let t = 6;
   for (let i = 0; i < GAP.length; i++) { at.push(t); t += d[i] + GAP[i]; }
   const worldDur = t;
-  const E = { t1: 16, t2: 0, t3: 0, url: 0, dur: 0 };
+  // t1: the end card's question starts as the wipe clears it, so the card is never left with only the mark
+  const E = { t1: 10, t2: 0, t3: 0, url: 0, dur: 0 };
   E.t2 = E.t1 + d[END_FROM] + 6; E.t3 = E.t2 + d[END_FROM + 1] + 4; E.url = E.t3 + d[END_FROM + 2] + 2; E.dur = E.url + 62;
   const endStart = worldDur - T;
   const vo: [number, number][] = [
