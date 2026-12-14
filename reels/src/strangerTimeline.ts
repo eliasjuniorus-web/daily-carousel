@@ -22,8 +22,14 @@ export const STRANGER_EST = [50, 20, 22, 26, 56, 34, 24, 40, 30, 48, 38, 31, 22]
 
 export const T = 12; // frames the wipe into the end card lasts
 
-// Room after each drawing line before the next starts: the fold drawing, the scan, the moves.
-const GAP = [8, 6, 14, 34, 18, 20, 18, 24, 30, 34];
+// Room after each drawing line before the next starts: the "don't scroll" nudge, the scan, the
+// three moves above the line.
+const GAP = [8, 6, 22, 28, 28, 22, 22, 24, 24, 34];
+
+// Each of the three things starts its trip above the line MOVE_LEAD frames before its line is
+// spoken and takes MOVE_LEN frames, so it lands as the line starts. The headline swaps 6 frames
+// (0.2 s) after the move begins.
+export const MOVE_LEAD = 14, MOVE_LEN = 15;
 
 export const strangerTimeline = (d: number[]) => {
   const at: number[] = [];
@@ -37,7 +43,15 @@ export const strangerTimeline = (d: number[]) => {
     ...at.map((a, i): [number, number] => [a, i]),
     [endStart + E.t1, 10], [endStart + E.t2, 11], [endStart + E.t3, 12],
   ];
-  return { d, at, E, worldDur, endStart, vo, total: endStart + E.dur };
+  // Picture cues the drawing and the sound share.
+  const cue = {
+    nudge: at[2] + 2, // "Don't scroll.": the page starts to creep up...
+    snap: at[2] + 14, // ...and is stopped: it snaps back and the no-scroll mark lands
+    move: [5, 6, 7].map((l) => at[l] - MOVE_LEAD), // each thing leaves its place below the line
+    tick: [5, 6, 7].map((l) => at[l] + d[l] - 4), // its note is ticked as its line ends
+    stamp: at[9] + 34, // "Checked" lands once the last headline has built
+  };
+  return { d, at, E, worldDur, endStart, vo, cue, total: endStart + E.dur };
 };
 export type StrangerTL = ReturnType<typeof strangerTimeline>;
 
@@ -45,5 +59,5 @@ export type StrangerTL = ReturnType<typeof strangerTimeline>;
 if (typeof process !== "undefined" && process.argv?.[1]?.endsWith("strangerTimeline.ts")) {
   const lens = process.argv[2] ? process.argv[2].split(",").map(Number) : STRANGER_EST;
   const tl = strangerTimeline(lens);
-  console.log(JSON.stringify({ total: tl.total, at: tl.at, worldDur: tl.worldDur, endStart: tl.endStart, E: tl.E }));
+  console.log(JSON.stringify({ total: tl.total, at: tl.at, worldDur: tl.worldDur, endStart: tl.endStart, E: tl.E, cue: tl.cue }));
 }
